@@ -56,6 +56,7 @@ export interface TerminalContext {
   currentPath: string; // e.g. "~", "~/projects", "~/blog", "~/skills", "~/about", "~/contact"
   theme: ThemeId;
   sfxEnabled: boolean;
+  showViewCounts?: boolean;
   projects: Project[];
   blogPosts: BlogPost[];
   /** Series folders as the UI sees them (falls back to deriving from posts). */
@@ -76,6 +77,7 @@ export interface CommandResult {
   filterTag?: string | null;
   newTheme?: ThemeId;
   toggleSfx?: boolean;
+  toggleViewCounts?: boolean;
   openSnake?: boolean;
   openMatrix?: boolean;
   clearLog?: boolean;
@@ -891,6 +893,30 @@ export async function executeTerminalCommand(
     ];
 
     return { output: outputLines };
+  }
+
+  // ── 7b. Hidden Easter Egg: View Count Toggle ("view count" / "viewcount") ──
+  if (
+    command === "viewcount" ||
+    (command === "view" && args[0]?.toLowerCase() === "count")
+  ) {
+    const modeArg = (command === "viewcount" ? args[0] : args[1])?.toLowerCase();
+    let nextShow = !ctx.showViewCounts;
+    if (modeArg === "on" || modeArg === "1" || modeArg === "enable" || modeArg === "show") {
+      nextShow = true;
+    } else if (modeArg === "off" || modeArg === "0" || modeArg === "disable" || modeArg === "hide") {
+      nextShow = false;
+    }
+
+    return {
+      output: [
+        `> ${raw}`,
+        nextShow
+          ? "  [EASTER EGG UNLOCKED] Blog view counts: VISIBLE"
+          : "  [EASTER EGG LOCKED] Blog view counts: HIDDEN",
+      ],
+      toggleViewCounts: nextShow,
+    };
   }
 
   // ── 8. OPEN / VIEW ──

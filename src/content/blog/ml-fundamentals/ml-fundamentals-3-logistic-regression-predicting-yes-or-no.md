@@ -13,7 +13,7 @@ excerpt: "How does a model answer yes or no instead of a number? Start with hour
 
 **Logistic regression predicts the probability that something is a yes, then turns that probability into a yes or no answer.**
 
-This is lesson 3 of the Machine Learning Fundamentals series. It uses slope, intercept, loss, and gradient descent, explained in [lesson 2](https://www.piunknown.dev/blog/ml-fundamentals-2-linear-regression-fitting-the-best-straight-line). If those terms are new, give it a read first.
+This is lesson 3 of the Machine Learning Fundamentals series. It uses {{term:slope}}, {{term:intercept}}, {{term:loss}}, and {{term:gradient-descent}}, explained in [lesson 2](https://www.piunknown.dev/blog/ml-fundamentals-2-linear-regression-fitting-the-best-straight-line). If those terms are new, give it a read first.
 
 It answers questions with two possible outcomes:
 
@@ -33,7 +33,7 @@ Say you code pass as 1 and fail as 0, then fit a straight line through the data.
 - Far to the left, it drops below 0. A chance of -0.2 means nothing either.
 - A few extreme points can tilt the whole line and move where it crosses the middle.
 
-You need a model whose output is always a valid probability. Logistic regression keeps the part of linear regression that works, a weighted sum of the inputs, and adds one step on top to squash it into the range 0 to 1.
+You need a model whose output is always a valid probability. Logistic regression keeps the part of {{term:linear-regression}} that works, a weighted sum of the inputs, and adds one step on top to squash it into the range 0 to 1.
 
 ## What does it look like with real students?
 
@@ -65,7 +65,7 @@ The model first computes a plain weighted sum, a **score**:
 
 - score = slope times hours, plus an intercept
 
-This is the same slope-and-intercept line as before. The score can be any number: negative, zero, or huge. In the model above, the fitted slope is about 1.41 and the intercept about -4.56.
+This is the same {{term:slope}}-and-{{term:intercept}} line as before. The score can be any number: negative, zero, or huge. In the model above, the fitted slope is about 1.41 and the intercept about -4.56.
 
 ### Step 2: the sigmoid squashes it into a probability
 
@@ -141,7 +141,7 @@ Take it in steps:
 
 ## How does the model find the best curve?
 
-The same way as linear regression: **gradient descent**. Nothing about the search changes, only the loss it measures.
+The same way as linear regression: **{{term:gradient-descent}}**. Nothing about the search changes, only the loss it measures.
 
 1. Start with a rough guess for the slope and intercept.
 2. Compute the probabilities and the log loss.

@@ -13,7 +13,7 @@ excerpt: "How does a computer draw the best straight line through messy data? St
 
 **Linear regression finds the straight line that gets closest to all your data points at once.**
 
-This is lesson 2 of the Machine Learning Fundamentals series. It uses terms like model, training, features, and labels, explained in [lesson 1](https://www.piunknown.dev/blog/ml-fundamentals-1-what-machine-learning-actually-is). If those terms are new, give it a read first. Here we build the first real model.
+This is lesson 2 of the Machine Learning Fundamentals series. It uses terms like model, {{term:training}}, {{term:features}}, and {{term:labels}}, explained in [lesson 1](https://www.piunknown.dev/blog/ml-fundamentals-1-what-machine-learning-actually-is). If those terms are new, give it a read first. Here we build the first real model.
 
 It predicts a number from other numbers you already know:
 
@@ -21,7 +21,7 @@ It predicts a number from other numbers you already know:
 - a shoe size from a height
 - tomorrow's sales from today's ad spend
 
-It is a `supervised learning` model: every training example comes with the correct answer attached.
+It is a `supervised learning` model: every {{term:training-examples|training example}} comes with the correct answer attached.
 
 ## Why do we need it?
 

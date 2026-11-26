@@ -13,7 +13,7 @@ excerpt: "A model only sees the numbers you hand it. Use a house-price example t
 
 **Feature engineering is the work of turning raw data into the exact inputs a model learns from.**
 
-This is lesson 6 of the Machine Learning Fundamentals series. Terms like **classification** and **labels** were explained in [lesson 3](https://www.piunknown.dev/blog/ml-fundamentals-3-logistic-regression-predicting-yes-or-no), and **distance** between points in [lesson 5](https://www.piunknown.dev/blog/ml-fundamentals-5-clustering-finding-groups-in-data-nobody-labeled) - check them out if you haven't.
+This is lesson 6 of the Machine Learning Fundamentals series. Terms like **{{term:classification}}** and **{{term:labels}}** were explained in [lesson 3](https://www.piunknown.dev/blog/ml-fundamentals-3-logistic-regression-predicting-yes-or-no), and **{{term:distance}}** between points in [lesson 5](https://www.piunknown.dev/blog/ml-fundamentals-5-clustering-finding-groups-in-data-nobody-labeled) - check them out if you haven't.
 
 ### Why does it matter?
 
@@ -101,7 +101,7 @@ It tells the model Saket is "three times" Rohini and that Dwarka sits exactly in
 
 Only one column is on per row. No fake ranking appears.
 
-This matters most for models that compare rows by **distance**, like k-means in lesson 5. A fake order bends every distance they compute.
+This matters most for models that compare rows by **{{term:distance}}**, like k-means in lesson 5. A fake order bends every distance they compute.
 
 ## How do you stop big numbers from winning?
 
@@ -112,7 +112,7 @@ Now compare two columns:
 
 To a distance-based model, a gap of 200 sqft looks 200 times bigger than a gap of one bedroom. Bedrooms are drowned out just because of the units.
 
-The fix is **scaling**: put columns on a comparable range.
+The fix is **{{term:scaling}}**: put columns on a comparable range.
 
 ### Standardization
 

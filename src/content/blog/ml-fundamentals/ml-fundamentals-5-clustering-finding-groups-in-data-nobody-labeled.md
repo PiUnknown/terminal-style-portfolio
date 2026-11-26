@@ -13,7 +13,7 @@ excerpt: "Every model so far needed answers to learn from. Clustering has none. 
 
 `Clustering` is **grouping data points by how similar they are, with no answers given in advance.**
 
-This is lesson 5 of the Machine Learning Fundamentals series. Terms like labels and training examples used here were explained in [lesson 1](https://www.piunknown.dev/blog/ml-fundamentals-1-what-machine-learning-actually-is). Check it out if you haven't.
+This is lesson 5 of the Machine Learning Fundamentals series. Terms like {{term:labels}} and {{term:training-examples}} used here were explained in [lesson 1](https://www.piunknown.dev/blog/ml-fundamentals-1-what-machine-learning-actually-is). Check it out if you haven't.
 
 Picture the first day at a new school. Nobody assigns lunch tables.
 
@@ -27,7 +27,7 @@ If you only had a photo of the cafeteria, you could still point at the clumps. T
 
 Every model so far learned from labeled rows: each example came with the right answer attached. Real data rarely arrives like that.
 
-- Labeling is slow, so most data you collect has no labels.
+- Labeling is slow, so most data you collect has no {{term:labels}}.
 - Sometimes you do not even know what the categories should be.
 - You may just want to ask: "is there any structure in here I have not noticed?"
 
@@ -250,7 +250,7 @@ score = kmeans.inertia_
 
 ## What are the key takeaways?
 
-- Clustering is unsupervised. There are no labels or correct answers to learn from.
+- Clustering is {{term:unsupervised-learning}}. There are no labels or correct answers to learn from.
 - It groups points that sit close together, usually by straight-line distance.
 - K-means alternates two steps: send each point to its nearest centroid, then move each centroid to the average of its points. It repeats until nothing changes.
 - You choose `k`. Inertia plus the elbow method helps, but it is a judgment call.

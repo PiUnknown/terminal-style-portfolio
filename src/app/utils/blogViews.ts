@@ -123,12 +123,15 @@ export async function recordBlogView(postId: string): Promise<number | null> {
 }
 
 /**
- * React hook to access and subscribe to blog view counts
+ * React hook to access and subscribe to blog view counts.
+ * Pass `enabled = false` to avoid fetching counts until the viewer unlocks them.
  */
-export function useBlogViews() {
+export function useBlogViews(enabled = true) {
   const [views, setViews] = useState<Record<string, number>>(cachedViews);
 
   useEffect(() => {
+    if (!enabled) return;
+
     const handleUpdate = (updated: Record<string, number>) => {
       setViews(updated);
     };
@@ -143,7 +146,7 @@ export function useBlogViews() {
     return () => {
       listeners.delete(handleUpdate);
     };
-  }, []);
+  }, [enabled]);
 
   const record = useCallback((postId: string) => {
     return recordBlogView(postId);

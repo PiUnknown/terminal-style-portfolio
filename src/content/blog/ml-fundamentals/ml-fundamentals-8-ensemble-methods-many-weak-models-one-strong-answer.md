@@ -13,7 +13,7 @@ excerpt: "One model carries its own blind spots. Learn how bagging, boosting and
 
 **An `ensemble` is a group of models whose predictions are combined into one final answer.**
 
-This is lesson 8 of the Machine Learning Fundamentals series. **Decision trees** and **random forests** were explained in [lesson 4](https://www.piunknown.dev/blog/ml-fundamentals-4-decision-trees-and-random-forests), and **overfitting**, **held-out data** and **cross-validation** in [lesson 7](https://www.piunknown.dev/blog/ml-fundamentals-7-model-evaluation-and-overfitting-learning-the-pattern-not-the-sample) - check them out if you haven't.
+This is lesson 8 of the Machine Learning Fundamentals series. **Decision trees** and **random forests** were explained in [lesson 4](https://www.piunknown.dev/blog/ml-fundamentals-4-decision-trees-and-random-forests), and **{{term:overfitting}}**, **held-out data** and **{{term:cross-validation}}** in [lesson 7](https://www.piunknown.dev/blog/ml-fundamentals-7-model-evaluation-and-overfitting-learning-the-pattern-not-the-sample) - check them out if you haven't.
 
 ### Why does it matter?
 
@@ -80,7 +80,7 @@ Because each model sees a different slice of the data, each overfits to slightly
 
 You already know the most famous bagging model:
 
-- The **random forest** from lesson 4 is bagged decision trees, plus one extra twist: at each split, each tree only considers a **random subset of features**.
+- The **{{term:random-forest}}** from lesson 4 is bagged decision trees, plus one extra twist: at each split, each tree only considers a **random subset of features**.
 - That extra randomness matters. Without it, the trees can become more correlated, because the same strong features tend to win the splits. The bootstrap samples still differ, so the trees are not identical, but averaging them cancels less of the error.
 - Random feature subsets force the trees to make **different** mistakes, which is exactly what averaging needs.
 
@@ -117,7 +117,7 @@ A boosted model does not have to accept each correction in full. The **`learning
 
 ### What is gradient boosting?
 
-The most widely used boosting method. The idea: train each new model on the **direction that reduces the loss fastest**.
+The most widely used boosting method. The idea: train each new model on the **direction that reduces the {{term:loss}} fastest**.
 
 - For predicting numbers with squared error, that direction **is the residual** (up to a constant factor that the step size absorbs), so the residual-chasing trace above is literally gradient boosting.
 - For classification it is not raw residuals. Each new model fits **`pseudo-residuals`**, the negative gradient of the classification loss, which points each prediction the way that cuts the loss fastest.
@@ -129,7 +129,7 @@ The most widely used boosting method. The idea: train each new model on the **di
 Yes. Bagging's averaging keeps calming down as you add models, but boosting keeps chasing the training error:
 
 - Enough rounds, and the ensemble starts fitting noise instead of signal.
-- The fix is the lesson 7 habit: watch a **held-out** score and stop adding rounds when it stops improving. That is called **early stopping**.
+- The fix is the lesson 7 habit: watch a **{{term:held-out-data|held-out}}** score and stop adding rounds when it stops improving. That is called **early stopping**.
 
 ## What is stacking?
 
@@ -168,7 +168,7 @@ One nuance: "more models" does not automatically mean "more expensive than every
 
 ## What does it look like in code?
 
-This assumes you supply `X` (the features) and `y` (the labels) with enough rows, at least a few dozen. Five-fold cross-validation on six rows would leave one or two rows per test fold, which is too few for a meaningful score.
+This assumes you supply `X` (the features) and `y` (the labels) with enough rows, at least a few dozen. Five-fold {{term:cross-validation}} on six rows would leave one or two rows per test fold, which is too few for a meaningful score.
 
 The order matters: split, compare the two ensembles with cross-validation on the training part, then touch the test set once.
 

@@ -13,7 +13,7 @@ excerpt: "What if a model could explain itself as a simple flowchart of yes/no q
 
 **A decision tree makes a prediction by following a flowchart of questions until it reaches an answer.**
 
-This is lesson 4 of the Machine Learning Fundamentals series. It uses terms like classification, training examples, and labels, covered in [lesson 3](https://www.piunknown.dev/blog/ml-fundamentals-3-logistic-regression-predicting-yes-or-no). If those terms are new, give it a read first.
+This is lesson 4 of the Machine Learning Fundamentals series. It uses terms like {{term:classification}}, {{term:training-examples}}, and {{term:labels}}, covered in [lesson 3](https://www.piunknown.dev/blog/ml-fundamentals-3-logistic-regression-predicting-yes-or-no). If those terms are new, give it a read first.
 
 Think about how you might decide whether to eat at a new restaurant:
 
@@ -86,7 +86,7 @@ The tree does not stop after choosing its first question. It tries further quest
 
 ### What is the training sequence?
 
-1. Start with the labelled training examples.
+1. Start with the labelled {{term:training-examples}}.
 2. Try candidate questions about the inputs.
 3. Score how well each question separates the outcomes.
 4. Choose a split and repeat within the resulting groups.
@@ -216,7 +216,7 @@ With scikit-learn, a Python machine learning library:
 
 Read it line by line:
 
-- `X_train` holds the inputs and `y_train` holds their correct class labels. `X_test` contains inputs reserved for checking predictions.
+- `X_train` holds the inputs and `y_train` holds their correct class {{term:labels}}. `X_test` contains inputs reserved for checking predictions.
 - `RandomForestClassifier(...)` creates a forest for category predictions.
 - `n_estimators=100` asks it to build 100 trees. The twenty friends in the analogy were just a small stand-in; a real forest often uses a hundred or more.
 - `random_state=42` fixes the random seed so the same setup can be repeated.
@@ -229,7 +229,7 @@ The data variables need to be prepared first. This is the fit-then-predict patte
 
 **Check its predictions on examples that were not used to train it.**
 
-A readable path or a large forest is not evidence of generalization on its own.
+A readable path or a large forest is not evidence of {{term:generalization}} on its own.
 
 - Keep training examples separate from the examples used to check performance.
 - Compare predicted labels with the real outcomes.

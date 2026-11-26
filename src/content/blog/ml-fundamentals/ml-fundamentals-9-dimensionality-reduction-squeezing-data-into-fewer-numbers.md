@@ -13,7 +13,7 @@ excerpt: "Real datasets carry dozens of columns that quietly repeat each other. 
 
 **`Dimensionality reduction` compresses data with many features into far fewer new features, while keeping as much of the original information as possible.**
 
-This is lesson 9 of the Machine Learning Fundamentals series. **Overfitting**, **held-out data** and **cross-validation** were explained in [lesson 7](https://www.piunknown.dev/blog/ml-fundamentals-7-model-evaluation-and-overfitting-learning-the-pattern-not-the-sample), and **k-means** in [lesson 5](https://www.piunknown.dev/blog/ml-fundamentals-5-clustering-finding-groups-in-data-nobody-labeled) - check them out if you haven't.
+This is lesson 9 of the Machine Learning Fundamentals series. **Overfitting**, **held-out data** and **{{term:cross-validation}}** were explained in [lesson 7](https://www.piunknown.dev/blog/ml-fundamentals-7-model-evaluation-and-overfitting-learning-the-pattern-not-the-sample), and **{{term:k-means}}** in [lesson 5](https://www.piunknown.dev/blog/ml-fundamentals-5-clustering-finding-groups-in-data-nobody-labeled) - check them out if you haven't.
 
 ### Why does it matter?
 
@@ -88,11 +88,11 @@ Add them up as you go and you get the **cumulative explained variance**:
 
 The standard habit: keep adding components until the cumulative share crosses a target like 90-95%. Treat the target as a **heuristic, not a guarantee** - it promises you kept 95% of the spread, not 95% of what matters. More on that below.
 
-Choosing the count is a judgment call, exactly like choosing k in k-means: the target gives you a defensible default, and the downstream result gives you the verdict.
+Choosing the count is a judgment call, exactly like choosing k in {{term:k-means}}: the target gives you a defensible default, and the downstream result gives you the verdict.
 
 <div data-blog-animation="pca-variance"><img src="/assets/pca-variance-poster.svg" alt="Bars show each component's share of variance shrinking: 42, 26, 14, 7, 4, 3, 2, 1 percent and two slivers. A cumulative line climbs over them: 68 percent at 2 components, 96 percent at 6, crossing the dashed 95 percent target line between components 5 and 6."></div>
 
-## Why do features need scaling first?
+## Why do features need {{term:scaling}} first?
 
 PCA chases variance, and variance is measured in whatever units your columns happen to use.
 
@@ -112,9 +112,9 @@ The fix has two parts, and they are not the same thing:
 Two consequences worth keeping in your head:
 
 - **Variance is not the same as importance.** A direction with huge spread can be irrelevant to what you are predicting, and a direction with tiny spread can carry the whole signal. Keep 95% of the variance and you can still have thrown away the 1% that separated fraud from normal.
-- Because of that, the 95% target is a starting point, not a verdict. The honest check is the lesson 7 habit: compare compression choices on validation folds, then evaluate the selected pipeline once on the untouched **test set**.
+- Because of that, the 95% target is a starting point, not a verdict. The honest check is the lesson 7 habit: compare compression choices with {{term:cross-validation|validation folds}}, then evaluate the selected pipeline once on the untouched **{{term:held-out-data|test set}}**.
 
-You will also hear that PCA speeds up training and reduces overfitting. Both **can** happen, and neither is promised:
+You will also hear that PCA speeds up training and reduces {{term:overfitting}}. Both **can** happen, and neither is promised:
 
 - Fewer, uncorrelated inputs give a model less to chew on and less noise to memorize.
 - But if the discarded variance was signal, you have made the model worse, and PCA itself adds training time and an extra step to maintain. Measure, do not assume.
@@ -132,7 +132,7 @@ One rule guards the whole pipeline, and it is the same rule as lesson 7:
 
 - Fit the scaler and PCA on the **training data only**, then transform the test data with those frozen directions.
 - Fit them on the full dataset first and information from the test rows leaks into the scaling and into the components themselves. That is `data leakage`, and it makes your evaluation lie to you.
-- Inside cross-validation the same rule applies per fold: keep preprocessing inside the pipeline passed to cross-validation, together with the downstream model. The simpler code below shows train/test transformation only, not cross-validation.
+- Inside {{term:cross-validation}} the same rule applies per fold: keep preprocessing inside the pipeline passed to cross-validation, together with the downstream model. The simpler code below shows train/test transformation only, not cross-validation.
 
 ## What does it look like in code?
 

@@ -13,7 +13,7 @@ excerpt: "Fraud, failing machines and break-ins are rare and keep changing shape
 
 **`Anomaly detection` learns what normal data looks like, then flags new points that differ a lot from it - often without ever seeing a labeled example of the thing it is hunting.**
 
-This is lesson 10 of the Machine Learning Fundamentals series. **Decision trees** were explained in [lesson 4](https://www.piunknown.dev/blog/ml-fundamentals-4-decision-trees-and-random-forests), **density and clustering** in [lesson 5](https://www.piunknown.dev/blog/ml-fundamentals-5-clustering-finding-groups-in-data-nobody-labeled), **held-out data, precision and recall** in [lesson 7](https://www.piunknown.dev/blog/ml-fundamentals-7-model-evaluation-and-overfitting-learning-the-pattern-not-the-sample), and **PCA and reconstruction** in [lesson 9](https://www.piunknown.dev/blog/ml-fundamentals-9-dimensionality-reduction-squeezing-data-into-fewer-numbers) - check them out if you haven't.
+This is lesson 10 of the Machine Learning Fundamentals series. **Decision trees** were explained in [lesson 4](https://www.piunknown.dev/blog/ml-fundamentals-4-decision-trees-and-random-forests), **density and {{term:clustering}}** in [lesson 5](https://www.piunknown.dev/blog/ml-fundamentals-5-clustering-finding-groups-in-data-nobody-labeled), **held-out data, precision and recall** in [lesson 7](https://www.piunknown.dev/blog/ml-fundamentals-7-model-evaluation-and-overfitting-learning-the-pattern-not-the-sample), and **PCA and reconstruction** in [lesson 9](https://www.piunknown.dev/blog/ml-fundamentals-9-dimensionality-reduction-squeezing-data-into-fewer-numbers) - check them out if you haven't.
 
 ### Why does it exist?
 
@@ -38,7 +38,7 @@ One running example: **a payments app watching two numbers for every transaction
 
 ### Why not just train a classifier?
 
-Ordinary classification:
+Ordinary {{term:classification}}:
 
 - Needs plenty of labeled examples of **every** class.
 - Struggles when one class is extremely rare.
@@ -52,7 +52,7 @@ Anomaly detection:
 
 Two honest corrections to the tidy version of that story:
 
-- **Supervised learning is not impossible with rare classes.** If you have a few hundred labeled cases, class weights, resampling and the right metrics can work well. Anomaly detection is for when labels are too few, too stale, or too narrow.
+- **{{term:supervised-learning}} is not impossible with rare classes.** If you have a few hundred labeled cases, class weights, resampling and the right metrics can work well. Anomaly detection is for when labels are too few, too stale, or too narrow.
 - **"Can flag types never seen" is a hope, not a promise.** A detector flags what looks unlike the normal it learned. A new fraud that happens to look normal slips through, and a harmless oddity (a once-a-year wedding purchase) gets flagged.
 
 ### Outlier detection or novelty detection?
@@ -70,7 +70,7 @@ The terms look alike but they describe different training setups:
 - Think of towns and farmhouses: a point in a crowded neighbourhood is ordinary, a lone farmhouse miles from any town is not.
 - A simple version: for each point, measure the distance to its k nearest neighbours. Big distance means sparse region means high anomaly score.
 - **`Local outlier factor`** refines it: it compares a point's density with the density of its own neighbours, so a point in a naturally sparse area is not unfairly flagged next to a dense one.
-- Scaling matters exactly like k-means: distance-based methods need features on comparable scales, or `amount` in rupees drowns `hour`.
+- Scaling matters exactly like {{term:k-means}}: distance-based methods need features on comparable scales, or `amount` in rupees drowns `hour`.
 
 ### What is the simple statistical (Gaussian) approach?
 
@@ -106,7 +106,7 @@ Take nine amounts on one number line: ₹380, 395, 400, 410, 420, 430, 445, 460 
 
 Real forests average hundreds of such random trees, then convert the average path into a score between 0 and 1 using the expected path length for that sample size. In the original formulation, shorter than expected means higher anomaly score.
 
-- These are decision trees, but random and unsupervised: no labels are used to choose a split.
+- These are {{term:decision-tree|decision trees}}, but random and unsupervised: no labels are used to choose a split.
 - Limits: it uses cuts along single features, so it can struggle with anomalies that are only odd in a **combination** of features, and like most detectors it hands you a score, not a reason.
 
 <div data-blog-animation="isolation-cuts"><img src="/assets/isolation-cuts-poster.svg" alt="A number line of nine payment amounts. Random cuts split the line; the 4,000 rupee payment is isolated after one cut, while a payment inside the crowd of normal amounts needs several cuts."></div>
@@ -116,14 +116,14 @@ Real forests average hundreds of such random trees, then convert the average pat
 **An `autoencoder` is a neural network trained to squeeze its input down into a short summary, then rebuild the original from that summary.** If you have not met neural networks yet, picture a function with adjustable knobs that learns by repeated correction.
 
 - The first half (the **encoder**) compresses the input into fewer numbers. The second half (the **decoder**) expands them back.
-- Trained on normal data, it gets good at rebuilding **normal** patterns, because that is all it practised on. It is a cousin of PCA, with curved rather than straight directions.
+- Trained on normal data, it gets good at rebuilding **normal** patterns, because that is all it practised on. It is a cousin of {{term:pca}}, with curved rather than straight directions.
 - Feed it something unfamiliar and the rebuild is poor. The gap between input and rebuild is the **`reconstruction error`**, and a large error is the anomaly signal.
 
 Where the simple story breaks:
 
 - **Autoencoders can reconstruct anomalies well.** A network with too much capacity, or a summary that is not small enough, can learn to copy almost anything, strange inputs included. The squeeze (the bottleneck) is what forces it to learn only the regular structure.
 - Anomalies that look like parts of normal data can also rebuild fine, so error is a signal, not a verdict.
-- Train on mostly clean normal data, set the error threshold on a held-out validation set, and keep checking it on later data.
+- Train on mostly clean normal data, set the error threshold on a {{term:held-out-data|held-out}} validation set, and keep checking it on later data.
 
 <div data-blog-animation="reconstruction-error"><img src="/assets/reconstruction-error-poster.svg" alt="A line chart of reconstruction error for 30 transactions. Most errors are low; one transaction spikes well above a dashed threshold and is flagged, while one smaller bump stays below the threshold and is not."></div>
 

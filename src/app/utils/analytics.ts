@@ -59,7 +59,7 @@ export function trackCommand(command: string, source: 'cli' | 'slash_palette' | 
  * Track Easter egg triggers
  */
 export function trackEasterEgg(
-  name: 'matrix_digital_rain' | 'snake_game' | 'konami_code' | 'logo_clicks',
+  name: 'matrix_digital_rain' | 'snake_game' | 'konami_code' | 'logo_clicks' | 'view_count',
   details?: Record<string, unknown>
 ) {
   trackEvent('easter_egg_triggered', {

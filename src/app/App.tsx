@@ -5,6 +5,7 @@ import { SpeedInsights } from "@vercel/speed-insights/react";
 import { Analytics } from "@vercel/analytics/react";
 import { marked } from "marked";
 import { BlogMarkdown } from "./components/blog/BlogMarkdown";
+import { prepareBlogTermShortcodes } from "./components/blog/BlogTerm";
 import { SpotifyWidget } from "./components/SpotifyWidget";
 import { TerminalSnakeModal } from "./components/TerminalSnakeModal";
 import { MatrixRainBackground } from "./components/MatrixRainBackground";
@@ -1346,13 +1347,16 @@ const FolderCard = forwardRef<
   {
     folder: BlogFolder<BlogPost>;
     onOpen?: (slug: string) => void;
+    showViewCounts?: boolean;
   }
->(({ folder, onOpen }, ref) => {
-  const { views } = useBlogViews();
-  const totalViews = folder.posts.reduce(
-    (sum, p) => sum + (views[p.id] || getBaselineViews(p.id)),
-    0
-  );
+>(({ folder, onOpen, showViewCounts = false }, ref) => {
+  const { views } = useBlogViews(showViewCounts);
+  const totalViews = showViewCounts
+    ? folder.posts.reduce(
+        (sum, p) => sum + (views[p.id] || getBaselineViews(p.id)),
+        0
+      )
+    : 0;
   const latest = folder.posts.reduce(
     (acc, post) => (post.date > acc ? post.date : acc),
     ""
@@ -1396,10 +1400,12 @@ const FolderCard = forwardRef<
       </div>
       </button>
       <div className="flex items-center justify-end gap-1.5 mt-2 px-3 pb-3 sm:px-4 sm:pb-4">
-        <ViewCounter
-          count={totalViews}
-          title={`${totalViews.toLocaleString()} total series readers`}
-        />
+        {showViewCounts && (
+          <ViewCounter
+            count={totalViews}
+            title={`${totalViews.toLocaleString()} total series readers`}
+          />
+        )}
         <ShareButton postId={folder.slug} />
       </div>
     </motion.div>
@@ -1415,9 +1421,10 @@ const BlogPostCard = forwardRef<
     onOpen: (id: string) => void;
     /** Absent inside a super folder, where tags are display-only. */
     onSelectTag?: (tag: string | null) => void;
+    showViewCounts?: boolean;
   }
->(({ post, selectedTag, onOpen, onSelectTag }, ref) => {
-  const { views } = useBlogViews();
+>(({ post, selectedTag, onOpen, onSelectTag, showViewCounts = false }, ref) => {
+  const { views } = useBlogViews(showViewCounts);
 
   return (
     <motion.div
@@ -1474,7 +1481,9 @@ const BlogPostCard = forwardRef<
           })}
         </div>
         <div className="flex items-center gap-1.5 shrink-0">
-          <ViewCounter count={views[post.id]} postId={post.id} />
+          {showViewCounts && (
+            <ViewCounter count={views[post.id]} postId={post.id} />
+          )}
           <ShareButton postId={post.id} />
         </div>
       </div>
@@ -1615,6 +1624,7 @@ interface BlogListSectionProps {
   onSelectTag?: (tag: string | null) => void;
   onOpen: (id: string) => void;
   onFolderOpen?: (slug: string) => void;
+  showViewCounts?: boolean;
 }
 
 function BlogListSection({
@@ -1628,6 +1638,7 @@ function BlogListSection({
   onSelectTag,
   onOpen,
   onFolderOpen,
+  showViewCounts = false,
 }: BlogListSectionProps) {
   const filteredPosts = selectedTag
     ? posts.filter((post) =>
@@ -1657,7 +1668,12 @@ function BlogListSection({
           <div className="space-y-3">
             <AnimatePresence mode="popLayout">
               {folders.map((folder) => (
-                <FolderCard key={folder.slug} folder={folder} onOpen={onFolderOpen} />
+                <FolderCard
+                  key={folder.slug}
+                  folder={folder}
+                  onOpen={onFolderOpen}
+                  showViewCounts={showViewCounts}
+                />
               ))}
             </AnimatePresence>
           </div>
@@ -1731,6 +1747,7 @@ function BlogListSection({
                   selectedTag={selectedTag}
                   onOpen={onOpen}
                   onSelectTag={onSelectTag}
+                  showViewCounts={showViewCounts}
                 />
               ))}
             </AnimatePresence>
@@ -1752,12 +1769,20 @@ function BlogListSection({
   );
 }
 
-function SeriesHeaderCard({ folder }: { folder: BlogFolder<BlogPost> }) {
-  const { views } = useBlogViews();
-  const totalViews = folder.posts.reduce(
-    (sum, p) => sum + (views[p.id] || getBaselineViews(p.id)),
-    0
-  );
+function SeriesHeaderCard({
+  folder,
+  showViewCounts = false,
+}: {
+  folder: BlogFolder<BlogPost>;
+  showViewCounts?: boolean;
+}) {
+  const { views } = useBlogViews(showViewCounts);
+  const totalViews = showViewCounts
+    ? folder.posts.reduce(
+        (sum, p) => sum + (views[p.id] || getBaselineViews(p.id)),
+        0
+      )
+    : 0;
   const latest = folder.posts.reduce(
     (acc, post) => (post.date > acc ? post.date : acc),
     ""
@@ -1778,10 +1803,12 @@ function SeriesHeaderCard({ folder }: { folder: BlogFolder<BlogPost> }) {
           {latest && <span>updated {latest}</span>}
         </div>
         <div className="flex items-center gap-1.5 shrink-0">
-          <ViewCounter
-            count={totalViews}
-            title={`${totalViews.toLocaleString()} total series readers`}
-          />
+          {showViewCounts && (
+            <ViewCounter
+              count={totalViews}
+              title={`${totalViews.toLocaleString()} total series readers`}
+            />
+          )}
           <ShareButton postId={folder.slug} />
         </div>
       </div>
@@ -1796,10 +1823,12 @@ function BlogFolderSection({
   folder,
   onOpen,
   onBack,
+  showViewCounts = false,
 }: {
   folder: BlogFolder<BlogPost>;
   onOpen: (id: string) => void;
   onBack: () => void;
+  showViewCounts?: boolean;
 }) {
   // Same list, scoped to this folder: identical cards and header.
   // No tag filter here — that stays a list-only concern.
@@ -1809,9 +1838,10 @@ function BlogFolderSection({
       posts={folder.posts}
       pathLabel={`~/blog/${folder.slug}`}
       listCommand="ls ./posts/   # lesson order"
-      header={<SeriesHeaderCard folder={folder} />}
+      header={<SeriesHeaderCard folder={folder} showViewCounts={showViewCounts} />}
       onBack={onBack}
       onOpen={onOpen}
+      showViewCounts={showViewCounts}
     />
   );
 }
@@ -1837,7 +1867,7 @@ function renderMarkdown(content: string): string {
       <pre><code>${escaped}</code></pre>
     </div>`;
   };
-  return marked.parse(content, { renderer }) as string;
+  return marked.parse(prepareBlogTermShortcodes(content), { renderer }) as string;
 }
 
 function BlogPostView({
@@ -1845,13 +1875,15 @@ function BlogPostView({
   onBack,
   onSelectTag,
   onOpen,
+  showViewCounts = false,
 }: {
   post: BlogPost;
   onBack: () => void;
   onSelectTag?: (tag: string) => void;
   onOpen: (id: string) => void;
+  showViewCounts?: boolean;
 }) {
-  const { views, recordView } = useBlogViews();
+  const { views, recordView } = useBlogViews(showViewCounts);
 
   useEffect(() => {
     recordView(post.id);
@@ -1913,7 +1945,9 @@ function BlogPostView({
             <span>{post.readTime} read</span>
           </div>
           <div className="flex items-center gap-1.5 shrink-0">
-            <ViewCounter count={views[post.id]} postId={post.id} />
+            {showViewCounts && (
+              <ViewCounter count={views[post.id]} postId={post.id} />
+            )}
             <ShareButton postId={post.id} />
           </div>
         </div>
@@ -2125,6 +2159,7 @@ export default function App() {
   const [selectedBlogTag, setSelectedBlogTag] = useState<string | null>(INITIAL_LOCATION.tag);
   const [snakeOpen, setSnakeOpen] = useState(false);
   const [matrixOpen, setMatrixOpen] = useState(false);
+  const [showViewCounts, setShowViewCounts] = useState(false);
   const [sfxEnabled, setSfxEnabled] = useState(() => keyboardSound.enabled);
   const [cmdInput, setCmdInput] = useState("");
   const [cmdHistory, setCmdHistory] = useState<string[]>([]);
@@ -2422,6 +2457,7 @@ export default function App() {
       currentPath,
       theme,
       sfxEnabled,
+      showViewCounts,
       projects: PROJECTS,
       blogPosts: BLOG_POSTS,
       blogFolders: FOLDERS,
@@ -2443,6 +2479,11 @@ export default function App() {
     if (result.openMatrix) {
       trackEasterEgg("matrix_digital_rain", { trigger: trimmed });
       setMatrixOpen(true);
+    }
+
+    if (result.toggleViewCounts !== undefined) {
+      trackEasterEgg("view_count", { enabled: result.toggleViewCounts, trigger: trimmed });
+      setShowViewCounts(result.toggleViewCounts);
     }
 
     if (result.newTheme) {
@@ -2815,6 +2856,7 @@ export default function App() {
                   post={post}
                   onBack={handleBackFromPost}
                   onOpen={handleOpenPost}
+                  showViewCounts={showViewCounts}
                   onSelectTag={(tag) => {
                     handleSelectBlogTag(tag);
                     handleOpenPost(null);
@@ -2825,6 +2867,7 @@ export default function App() {
                   folder={folder}
                   onOpen={handleOpenPost}
                   onBack={() => handleOpenFolder(null)}
+                  showViewCounts={showViewCounts}
                 />
               ) : (
                 <BlogListSection
@@ -2832,6 +2875,7 @@ export default function App() {
                   onSelectTag={handleSelectBlogTag}
                   onOpen={handleOpenPost}
                   onFolderOpen={handleOpenFolder}
+                  showViewCounts={showViewCounts}
                 />
               ))}
             {section === "contact" && <ContactSection />}

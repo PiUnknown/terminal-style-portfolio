@@ -1,7 +1,7 @@
 ---
 title: "ML Fundamentals #11: Recommender Systems - Predicting What You Haven't Tried Yet"
 date: "2026-10-24"
-published: true
+published: true 
 series: "ML Fundamentals"
 order: 11
 tags: "ml, fundamentals, notes"
@@ -13,7 +13,7 @@ excerpt: "Nobody can browse a catalog of millions. Learn how recommenders guess 
 
 **`Recommender systems` predict which items a particular person is likely to want, from the history of what people did with items, from what the items are, or from both - so each person sees a short personal list instead of the whole catalog.**
 
-This is lesson 11 of the Machine Learning Fundamentals series. **Loss and gradient descent** were explained in [lesson 2](https://www.piunknown.dev/blog/ml-fundamentals-2-linear-regression-fitting-the-best-straight-line), **distance and similarity** in [lesson 5](https://www.piunknown.dev/blog/ml-fundamentals-5-clustering-finding-groups-in-data-nobody-labeled), **held-out data, precision and recall** in [lesson 7](https://www.piunknown.dev/blog/ml-fundamentals-7-model-evaluation-and-overfitting-learning-the-pattern-not-the-sample), and **squeezing data into a few learned numbers** in [lesson 9](https://www.piunknown.dev/blog/ml-fundamentals-9-dimensionality-reduction-squeezing-data-into-fewer-numbers) - check them out if you haven't.
+This is lesson 11 of the Machine Learning Fundamentals series. **Loss and gradient descent** were explained in [lesson 2](https://www.piunknown.dev/blog/ml-fundamentals-2-linear-regression-fitting-the-best-straight-line), **{{term:distance}} and {{term:similarity}}** in [lesson 5](https://www.piunknown.dev/blog/ml-fundamentals-5-clustering-finding-groups-in-data-nobody-labeled), **held-out data, precision and recall** in [lesson 7](https://www.piunknown.dev/blog/ml-fundamentals-7-model-evaluation-and-overfitting-learning-the-pattern-not-the-sample), and **squeezing data into a few learned numbers** in [lesson 9](https://www.piunknown.dev/blog/ml-fundamentals-9-dimensionality-reduction-squeezing-data-into-fewer-numbers) - check them out if you haven't.
 
 ### Why does it exist?
 
@@ -161,7 +161,7 @@ A common mistake follows from this. A product that launches new items every day 
 - The predicted rating for user `u` and item `i` is the **dot product** of their two vectors: `p_u · q_i`, meaning multiply matching entries and add.
 - With `p = (0.5, -0.2)` and `q = (0.4, 0.3)`: `0.5 × 0.4 + (-0.2) × 0.3 = 0.20 - 0.06 = 0.14`.
 
-Why it works: `k` is much smaller than the number of users or items, so on a large, well-covered matrix the model has far fewer numbers than cells and is pushed toward shared patterns - the same compression idea as lesson 9. That limits its capacity but does not prevent overfitting: on a tiny grid like ours it can still memorize, as the code below shows. The vectors are called `latent factors` because nobody supplies them - they are learned from the ratings.
+Why it works: `k` is much smaller than the number of users or items, so on a large, well-covered matrix the model has far fewer numbers than cells and is pushed toward shared patterns - the same compression idea as lesson 9. That limits its capacity but does not prevent {{term:overfitting}}: on a tiny grid like ours it can still memorize, as the code below shows. The vectors are called `latent factors` because nobody supplies them - they are learned from the ratings.
 
 ### Why add bias terms?
 
@@ -171,9 +171,9 @@ Why it works: `k` is much smaller than the number of users or items, so on a lar
 
 ### How is it trained?
 
-- **Loss:** squared error `(actual - predicted)²`, summed over the **observed** ratings only. Blanks are not treated as zeros. We write it with a factor of one half, `½ × (actual - predicted)²`, so its gradient is simply the error times the other vector. Without the half, the 2 just folds into the learning rate.
+- **{{term:loss}}:** squared error `(actual - predicted)²`, summed over the **observed** ratings only. Blanks are not treated as zeros. We write it with a factor of one half, `½ × (actual - predicted)²`, so its gradient is simply the error times the other vector. Without the half, the 2 just folds into the learning rate.
 - **Regularization:** a penalty on the size of the vectors and biases (`½ × reg ×` the sum of their squares in our code) that discourages the model from memorizing its training cells. It helps but does not remove the risk. Recall overfitting from lesson 7.
-- **Optimizer:** gradient descent nudges every vector to cut the error. Another common method, alternating least squares, solves for the user vectors and item vectors in turns.
+- **Optimizer:** {{term:gradient-descent}} nudges every vector to cut the error. Another common method, alternating least squares, solves for the user vectors and item vectors in turns.
 - For **implicit feedback**, blanks carry weak information ("not seen" is not "disliked"), so such models usually weigh unobserved cells low instead of ignoring or fully trusting them.
 
 ### Can you trace one training step by hand?
@@ -198,7 +198,7 @@ Often a learned factor seems to line up with an idea like "more action" or "more
 
 ## What does it look like in code?
 
-This trains on the 6 by 5 grid with three ratings held out, then checks the held-out ones. It uses full-batch gradient descent with a mask, so every update covers all observed cells at once and the code has no nested loops. The update rule is the hand trace's (half-squared loss), summed over all observed cells, plus the penalty.
+This trains on the 6 by 5 grid with three ratings {{term:held-out-data|held out}}, then checks the held-out ones. It uses full-batch gradient descent with a mask, so every update covers all observed cells at once and the code has no nested loops. The update rule is the hand trace's (half-squared loss), summed over all observed cells, plus the penalty.
 
 ```python
 import numpy as np
@@ -334,7 +334,7 @@ Blank means unseen, untried or never shown, not rejected. Training on blanks as 
 
 ### Why can a model with lower RMSE still recommend worse?
 
-RMSE averages error over every rated item, most of which would never be shown. Recommendation is decided by the top of the ranking, so precision@k, recall@k or NDCG on held-out, time-ordered data match the job better, along with online tests.
+RMSE averages error over every rated item, most of which would never be shown. Recommendation is decided by the top of the ranking, so {{term:precision|precision@k}}, {{term:recall|recall@k}} or NDCG on held-out, time-ordered data match the job better, along with online tests.
 
 ### Why can't you trust that a latent factor means something like "action"?
 

@@ -13,7 +13,7 @@ excerpt: "A model can look perfect on the data it trained on and still fail on t
 
 **Model evaluation is checking how well a trained model works on data it has never seen.**
 
-This is lesson 7 of the Machine Learning Fundamentals series. Terms like **training**, **labels** and **classification** were explained in [lesson 1](https://www.piunknown.dev/blog/ml-fundamentals-1-what-machine-learning-actually-is) and [lesson 3](https://www.piunknown.dev/blog/ml-fundamentals-3-logistic-regression-predicting-yes-or-no) - check them out if you haven't.
+This is lesson 7 of the Machine Learning Fundamentals series. Terms like **{{term:training}}**, **{{term:labels}}** and **{{term:classification}}** were explained in [lesson 1](https://www.piunknown.dev/blog/ml-fundamentals-1-what-machine-learning-actually-is) and [lesson 3](https://www.piunknown.dev/blog/ml-fundamentals-3-logistic-regression-predicting-yes-or-no) - check them out if you haven't.
 
 ### Why does it matter?
 
@@ -306,7 +306,7 @@ Line by line:
 In scikit-learn, `score` depends on the estimator. These are the default conventions for the estimators used here, not a rule for every model:
 
 - **Regressors such as `Ridge`** report **R²**. 1 is perfect, 0 means no better than always predicting the average, and it can go negative.
-- **Classifiers such as `LogisticRegression`** report **accuracy** by default, which has the rare-class problem from above. Pass `scoring="f1"` or similar to `cross_val_score` for a better fit.
+- **{{term:classifier|Classifiers}} such as `LogisticRegression`** report **accuracy** by default, which has the rare-class problem from above. Pass `scoring="f1"` or similar to `cross_val_score` for a better fit.
 
 A big gap between the training score and the test score is the overfitting tell.
 
