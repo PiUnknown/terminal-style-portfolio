@@ -1880,10 +1880,10 @@ function preprocessBlogMarkdown(content: string): string {
       continue;
     }
 
-    // Turn standalone "Run: <command>" lines into bash terminal blocks.
+    // Turn standalone "Run: <command>" lines into wrapped bash terminal blocks.
     const runMatch = line.match(/^Run:\s+(.+)$/);
     if (runMatch) {
-      out.push("```bash", runMatch[1], "```");
+      out.push("```run", runMatch[1], "```");
       continue;
     }
 
@@ -1931,7 +1931,9 @@ function preprocessBlogMarkdown(content: string): string {
 function renderMarkdown(content: string): string {
   const renderer = new marked.Renderer();
   renderer.code = function ({ text, lang }) {
-    const language = lang || "code";
+    const isRunBlock = lang === "run";
+    const language = isRunBlock ? "bash" : (lang || "code");
+    const wrapperClass = isRunBlock ? "code-block-wrapper run-code-block" : "code-block-wrapper";
     const escaped = text
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
@@ -1939,7 +1941,7 @@ function renderMarkdown(content: string): string {
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#039;");
     const encoded = encodeURIComponent(text);
-    return `<div class="code-block-wrapper">
+    return `<div class="${wrapperClass}">
       <div class="code-block-header">
         <span class="font-mono text-xs uppercase tracking-wide opacity-80">${language}</span>
         <button class="copy-code-btn text-xs hover:text-primary transition-colors cursor-pointer select-none opacity-70 hover:opacity-100 p-0.5 flex items-center" data-code="${encoded}" type="button" title="Copy code">

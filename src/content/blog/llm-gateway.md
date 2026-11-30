@@ -49,7 +49,7 @@ Figure: llm-gateway-compare
 6. It translates the answer back into one standard shape.
 7. It logs the tokens used and the cost, then returns the answer.
 
-Your app only ever sees steps 1 and 6.
+Your app only ever sees steps 1 and 7.
 
 Figure: llm-gateway-flow
 
@@ -61,13 +61,13 @@ Most gateways copy the **OpenAI request format**, because almost every tool alre
 
 - same `messages` list, same response shape
 - swap the model name, keep the code
-- existing OpenAI SDKs work by just changing the base URL
+- existing OpenAI SDKs work by changing the base URL and using a gateway key instead of your provider key
 
 ### Routing
 
 The name your app uses is an alias. The gateway decides what is behind it.
 
-- send easy prompts to a cheap model and hard ones to a strong model
+- send easy prompts to a cheap model and hard ones to a strong model (this needs extra setup, such as LiteLLM's auto routing, which is still in beta)
 - spread traffic across several deployments of the same model
 - move to a new model by editing one config line, not ten apps
 
@@ -100,7 +100,7 @@ This is how you find out which feature quietly burned the budget.
 
 ### Caching and logging
 
-- **caching** - an identical request can be answered from memory, with no model call
+- **caching** - an identical request can be answered from memory, with no model call (off by default: turn it on with `cache: True` under `litellm_settings` in the config)
 - **logging** - every prompt and answer can be sent to a tool like Langfuse for debugging
 
 ## Gateway vs calling the provider directly
@@ -149,14 +149,43 @@ Run: curl -X POST 'http://0.0.0.0:4000/chat/completions' -H 'Content-Type: appli
 
 The reply comes back in the OpenAI shape. The text is in `choices[0].message.content`.
 
-If you set a `master_key` in the config, add an `Authorization: Bearer` header to that request.
+The config above has no `master_key`, so the request needs no key. To lock the gateway, add a `master_key` under `general_settings` in `config.yaml`:
 
-To add virtual keys, budgets and the admin UI, add a database to the config. The quickstart below walks through it.
+    general_settings:
+      master_key: os.environ/LITELLM_MASTER_KEY
+
+Then run `export LITELLM_MASTER_KEY="sk-your-secret"` before starting the gateway, and add `-H 'Authorization: Bearer sk-your-secret'` to the curl request.
+
+To add virtual keys, budgets and the admin UI, you also need a Postgres database. Put its address in `database_url` under the same `general_settings` block. The quickstart below walks through it.
 
 ### What to try next
 
-- add a second model under the same `model_name` and watch the traffic split
-- add a backup model and a fallback, then break the first key on purpose
+- add a second entry to `model_list` with the same `model_name` but a different `model`, and watch the traffic split:
+
+      model_list:
+        - model_name: smart-model
+          litellm_params:
+            model: openai/your-model-name
+            api_key: os.environ/OPENAI_API_KEY
+        - model_name: smart-model
+          litellm_params:
+            model: openai/your-other-model-name
+            api_key: os.environ/OPENAI_API_KEY
+
+- add a backup model under a different `model_name`, then point a fallback at it in `config.yaml`. Break the first key on purpose to see it work:
+
+      model_list:
+        - model_name: smart-model
+          litellm_params:
+            model: openai/your-model-name
+            api_key: os.environ/OPENAI_API_KEY
+        - model_name: backup-model
+          litellm_params:
+            model: openai/your-other-model-name
+            api_key: os.environ/OPENAI_API_KEY
+      router_settings:
+        fallbacks: [{"smart-model": ["backup-model"]}]
+
 - check the cost the gateway reports for each call
 
 ## Gateway or router?
@@ -178,11 +207,5 @@ Then go deeper:
 - **Hosted version** - [OpenRouter quickstart](https://openrouter.ai/docs/quickstart): one API key for many models, nothing to host
 - **Self-hosted** - [LiteLLM gateway quickstart](https://docs.litellm.ai/docs/learn/gateway_quickstart): the exact steps used above, plus keys and the UI
 - **Full docs** - [LiteLLM AI Gateway](https://docs.litellm.ai/docs/simple_proxy): retries, fallbacks, budgets, logging
-
-## My advice for a first project
-
-Take any small script that calls one model, and point it at a local gateway instead. Then change the model behind the alias without touching the script.
-
-That is the whole point.
 
 until the next one, keep noticing patterns.
