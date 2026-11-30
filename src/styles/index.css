@@ -44,6 +44,46 @@
 .prose-terminal ul { list-style: none; padding: 0; margin-bottom: 0.5rem; }
 .prose-terminal ul li::before { content: "› "; color: var(--primary); }
 .prose-terminal ul li { color: var(--muted-foreground); }
+.prose-terminal ol {
+  list-style: decimal;
+  padding-left: 1.4rem;
+  margin-bottom: 0.65rem;
+  color: var(--muted-foreground);
+}
+.prose-terminal ol li {
+  margin-bottom: 0.25rem;
+  padding-left: 0.25rem;
+}
+.prose-terminal ol li::marker {
+  color: var(--primary);
+  font-weight: 600;
+}
+.prose-terminal table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.82rem;
+  border: 1px solid var(--border);
+}
+.prose-terminal th,
+.prose-terminal td {
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+.prose-terminal th {
+  background: var(--secondary);
+  color: var(--primary);
+  font-weight: 600;
+}
+.prose-terminal td {
+  color: var(--muted-foreground);
+}
+.prose-terminal td:first-child {
+  color: var(--foreground);
+  font-weight: 500;
+}
 .prose-terminal blockquote {
   border-left: 2px solid var(--primary);
   background: rgba(0, 255, 65, 0.04);

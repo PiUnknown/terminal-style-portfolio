@@ -1,0 +1,48 @@
+.llm-gateway-figure {
+  margin: 1.5rem 0;
+  padding: 0.65rem;
+  border: 1px solid var(--border);
+  background: #050a06;
+}
+
+.llm-gateway-controls {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.25rem;
+}
+
+.llm-gateway-toggle {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--primary);
+  cursor: pointer;
+}
+
+.llm-gateway-toggle:hover {
+  border-color: var(--primary);
+  background: var(--card);
+}
+
+.llm-gateway-toggle:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.llm-gateway-toggle svg {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+
+.llm-gateway-figure > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}

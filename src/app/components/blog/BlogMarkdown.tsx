@@ -8,6 +8,8 @@ import { VotingFlowAnimation, BoostingRoundsAnimation } from "./EnsembleVisuals"
 import { ProjectionAnimation, VarianceCurveAnimation } from "./PCAVisuals";
 import { IsolationAnimation, ReconstructionAnimation, ThresholdAnimation } from "./AnomalyVisuals";
 import { ItemCfAnimation, LatentAnimation, ColdStartAnimation } from "./RecommenderVisuals";
+import { LlmGatewayFlow } from "./LlmGatewayFlow";
+import { LlmGatewayCompare } from "./LlmGatewayCompare";
 
 class AnimationFallback extends Component<{ children: ReactNode; poster: string }, { failed: boolean }> {
   state = { failed: false };
@@ -38,6 +40,8 @@ const animations = {
   "item-cf-steps": ItemCfAnimation,
   "latent-rotation": LatentAnimation,
   "cold-start": ColdStartAnimation,
+  "llm-gateway-flow": LlmGatewayFlow,
+  "llm-gateway-compare": LlmGatewayCompare,
 };
 
 const reactAttributeNames: Record<string, string> = {

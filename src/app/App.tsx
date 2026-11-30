@@ -1846,6 +1846,88 @@ function BlogFolderSection({
   );
 }
 
+function preprocessBlogMarkdown(content: string): string {
+  const lines = content.split(/\r?\n/);
+  const out: string[] = [];
+  let inFence = false;
+  let fenceMarker = "";
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const fenceMatch = line.match(/^\s*(```+|~~~+)/);
+    if (fenceMatch) {
+      const marker = fenceMatch[1][0];
+      if (!inFence) {
+        inFence = true;
+        fenceMarker = marker;
+      } else if (marker === fenceMarker) {
+        inFence = false;
+        fenceMarker = "";
+      }
+      out.push(line);
+      continue;
+    }
+
+    if (inFence) {
+      out.push(line);
+      continue;
+    }
+
+    // Turn standalone "Figure: <id>" lines into registered blog animation blocks.
+    const figureMatch = line.match(/^Figure:\s+([a-z0-9-]+)\s*$/);
+    if (figureMatch) {
+      out.push(`<div data-blog-animation="${figureMatch[1]}"><img alt="${figureMatch[1]}"></div>`);
+      continue;
+    }
+
+    // Turn standalone "Run: <command>" lines into bash terminal blocks.
+    const runMatch = line.match(/^Run:\s+(.+)$/);
+    if (runMatch) {
+      out.push("```bash", runMatch[1], "```");
+      continue;
+    }
+
+    // Preserve 4-space indented code blocks that immediately follow a numbered step
+    // (CommonMark otherwise treats 4 spaces after "3. " as a list continuation).
+    if (/^\d+\.\s/.test(line)) {
+      out.push(line);
+      if (
+        i + 2 < lines.length &&
+        lines[i + 1].trim() === "" &&
+        /^ {4}\S/.test(lines[i + 2])
+      ) {
+        const lang = /`[^`]*\.ya?ml`|\byaml\b/i.test(line) ? "yaml" : "";
+        out.push("");
+        out.push(`\`\`\`${lang}`);
+        let j = i + 2;
+        while (j < lines.length) {
+          const codeLine = lines[j];
+          if (/^ {4}/.test(codeLine)) {
+            out.push(codeLine.slice(4));
+            j++;
+          } else if (
+            codeLine.trim() === "" &&
+            j + 1 < lines.length &&
+            /^ {4}\S/.test(lines[j + 1])
+          ) {
+            out.push("");
+            j++;
+          } else {
+            break;
+          }
+        }
+        out.push("```");
+        i = j - 1;
+      }
+      continue;
+    }
+
+    out.push(line);
+  }
+
+  return out.join("\n");
+}
+
 function renderMarkdown(content: string): string {
   const renderer = new marked.Renderer();
   renderer.code = function ({ text, lang }) {
@@ -1867,7 +1949,7 @@ function renderMarkdown(content: string): string {
       <pre><code>${escaped}</code></pre>
     </div>`;
   };
-  return marked.parse(prepareBlogTermShortcodes(content), { renderer }) as string;
+  return marked.parse(prepareBlogTermShortcodes(preprocessBlogMarkdown(content)), { renderer }) as string;
 }
 
 function BlogPostView({
