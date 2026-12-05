@@ -237,4 +237,4 @@ A line is the simplest model there is. Everything later builds on the same loop:
 - [ML Fundamentals #1: What Machine Learning Actually Is](https://www.omkumarjha.me/blog/ml-fundamentals-1-what-machine-learning-actually-is)
 - [ML Fundamentals #3: Logistic Regression - Predicting Yes or No With a Probability](https://www.omkumarjha.me/blog/ml-fundamentals-3-logistic-regression-predicting-yes-or-no)
 
-### until the next one, keep noticing patterns.
+### until the next one, may your gradients never explode.

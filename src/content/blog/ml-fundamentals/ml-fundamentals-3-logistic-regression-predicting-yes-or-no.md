@@ -251,4 +251,4 @@ A probability is just a line squashed into a range. The loop underneath is the s
 - [ML Fundamentals #2: Linear Regression - Fitting the Best Straight Line Through Your Data](https://www.omkumarjha.me/blog/ml-fundamentals-2-linear-regression-fitting-the-best-straight-line)
 - [ML Fundamentals #4: Decision Trees and Random Forests - A Flowchart, Then a Crowd of Flowcharts](https://www.omkumarjha.me/blog/ml-fundamentals-4-decision-trees-and-random-forests)
 
-### until the next one, keep noticing patterns.
+### until the next one, may your gradients never explode.

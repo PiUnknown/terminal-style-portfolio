@@ -367,4 +367,4 @@ Then go deeper:
 - [ML Fundamentals #6: Feature Engineering - The Inputs You Choose Matter as Much as the Model](https://www.omkumarjha.me/blog/ml-fundamentals-6-feature-engineering-the-inputs-you-choose)
 - [ML Fundamentals #8: Ensemble Methods - Many Weak Models, One Strong Answer](https://www.omkumarjha.me/blog/ml-fundamentals-8-ensemble-methods-many-weak-models-one-strong-answer)
 
-### until the next one, keep noticing patterns.
+### until the next one, may your gradients never explode.

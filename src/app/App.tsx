@@ -2400,7 +2400,7 @@ export default function App() {
     const folderObj = openFolder ? FOLDERS.find((f) => f.slug === openFolder) : null;
     const projectObj = openProject ? PROJECTS.find((p) => p.name === openProject) : null;
 
-    let nextTitle = "Om Kumar Jha | ML and LLM Engineer, Portfolio";
+    let nextTitle = "Om | Portfolio";
     let nextPath = "/";
     if (postObj) {
       nextTitle = postObj.title;

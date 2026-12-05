@@ -76,3 +76,5 @@ Think of MCP as **USB-C for AI applications**:
 
 - [What is an LLM Gateway? How one API talks to different models](https://www.omkumarjha.me/blog/llm-gateway)
 - [Jev: What is a System One Model?](https://www.omkumarjha.me/blog/jev)
+
+until the next one, may your gradients never explode.

@@ -308,4 +308,4 @@ A cluster is just a group of points that sit close together. For k-means, the lo
 - [ML Fundamentals #6: Feature Engineering - The Inputs You Choose Matter as Much as the Model](https://www.omkumarjha.me/blog/ml-fundamentals-6-feature-engineering-the-inputs-you-choose)
 - [ML Fundamentals #9: Dimensionality Reduction - Squeezing Data Into Fewer Numbers](https://www.omkumarjha.me/blog/ml-fundamentals-9-dimensionality-reduction-squeezing-data-into-fewer-numbers)
 
-### until the next one, keep noticing patterns.
+### until the next one, may your gradients never explode.

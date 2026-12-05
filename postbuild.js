@@ -169,15 +169,20 @@ const personAuthor = {
   "@type": "Person",
   name: SITE_NAME,
   url: `${SITE_URL}/`,
+  sameAs: [
+    "https://github.com/PiUnknown",
+    "https://x.com/piunknown043",
+    "https://www.linkedin.com/in/omkumarjha043/",
+  ],
 };
 
 const routes = [
   {
     routePath: "/",
     outFile: path.join(DIST_DIR, "index.html"),
-    title: "Om Kumar Jha | ML and LLM Engineer, Portfolio",
+    title: "Om | Portfolio",
     description:
-      "Om Kumar Jha, B.Tech IT student building LLM, ML and systems projects. Blog on LLM gateways, MCP and machine learning fundamentals.",
+      "Om Kumar Jha is an AI/ML engineer and B.Tech IT student building LLM, ML and systems projects. Blog on LLM gateways, MCP and machine learning fundamentals.",
     canonicalUrl: `${SITE_URL}/`,
     ogType: "website",
     jsonLdSchemas: null, // Homepage already carries Person + WebSite schemas in index.html

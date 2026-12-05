@@ -213,4 +213,4 @@ Then go deeper:
 - [MCP: The Protocol Behind AI Tools](https://www.omkumarjha.me/blog/mcp)
 - [Jev: What is a System One Model?](https://www.omkumarjha.me/blog/jev)
 
-until the next one, keep noticing patterns.
+until the next one, may your gradients never explode.

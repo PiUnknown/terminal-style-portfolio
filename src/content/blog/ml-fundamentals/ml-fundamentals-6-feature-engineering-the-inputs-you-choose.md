@@ -237,4 +237,4 @@ Then go deeper:
 - [ML Fundamentals #5: Clustering - Finding Groups in Data Nobody Labeled](https://www.omkumarjha.me/blog/ml-fundamentals-5-clustering-finding-groups-in-data-nobody-labeled)
 - [ML Fundamentals #7: Model Evaluation and Overfitting - Learning the Pattern, Not the Sample](https://www.omkumarjha.me/blog/ml-fundamentals-7-model-evaluation-and-overfitting-learning-the-pattern-not-the-sample)
 
-### until the next one, keep noticing patterns.
+### until the next one, may your gradients never explode.

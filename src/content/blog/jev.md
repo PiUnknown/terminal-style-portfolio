@@ -138,3 +138,5 @@ Use cases:
 
 - [What is an LLM Gateway? How one API talks to different models](https://www.omkumarjha.me/blog/llm-gateway)
 - [MCP: The Protocol Behind AI Tools](https://www.omkumarjha.me/blog/mcp)
+
+until the next one, may your gradients never explode.

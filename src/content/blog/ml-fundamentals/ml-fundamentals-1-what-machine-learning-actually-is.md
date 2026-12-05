@@ -223,4 +223,4 @@ Use these resources to review the ideas, check your understanding, or try the co
 - [ML Fundamentals #2: Linear Regression - Fitting the Best Straight Line Through Your Data](https://www.omkumarjha.me/blog/ml-fundamentals-2-linear-regression-fitting-the-best-straight-line)
 - [ML Fundamentals #3: Logistic Regression - Predicting Yes or No With a Probability](https://www.omkumarjha.me/blog/ml-fundamentals-3-logistic-regression-predicting-yes-or-no)
 
-### until the next one, keep noticing patterns.
+### until the next one, may your gradients never explode.

@@ -358,4 +358,4 @@ Then go deeper:
 - [ML Fundamentals #5: Clustering - Finding Groups in Data Nobody Labeled](https://www.omkumarjha.me/blog/ml-fundamentals-5-clustering-finding-groups-in-data-nobody-labeled)
 - [ML Fundamentals #9: Dimensionality Reduction - Squeezing Data Into Fewer Numbers](https://www.omkumarjha.me/blog/ml-fundamentals-9-dimensionality-reduction-squeezing-data-into-fewer-numbers)
 
-### until the next one, keep noticing patterns.
+### until the next one, may your gradients never explode.

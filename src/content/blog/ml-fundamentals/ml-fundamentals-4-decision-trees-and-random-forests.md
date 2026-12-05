@@ -293,4 +293,4 @@ One tree follows a path. A forest combines many paths. Both still have to work o
 - [ML Fundamentals #3: Logistic Regression - Predicting Yes or No With a Probability](https://www.omkumarjha.me/blog/ml-fundamentals-3-logistic-regression-predicting-yes-or-no)
 - [ML Fundamentals #8: Ensemble Methods - Many Weak Models, One Strong Answer](https://www.omkumarjha.me/blog/ml-fundamentals-8-ensemble-methods-many-weak-models-one-strong-answer)
 
-### until the next one, keep noticing patterns.
+### until the next one, may your gradients never explode.

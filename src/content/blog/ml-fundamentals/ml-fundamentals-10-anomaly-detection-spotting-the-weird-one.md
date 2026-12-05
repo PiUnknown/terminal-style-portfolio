@@ -261,4 +261,4 @@ Then go deeper:
 - [ML Fundamentals #7: Model Evaluation and Overfitting - Learning the Pattern, Not the Sample](https://www.omkumarjha.me/blog/ml-fundamentals-7-model-evaluation-and-overfitting-learning-the-pattern-not-the-sample)
 - [ML Fundamentals #9: Dimensionality Reduction - Squeezing Data Into Fewer Numbers](https://www.omkumarjha.me/blog/ml-fundamentals-9-dimensionality-reduction-squeezing-data-into-fewer-numbers)
 
-### until the next one, keep noticing patterns.
+### until the next one, may your gradients never explode.
