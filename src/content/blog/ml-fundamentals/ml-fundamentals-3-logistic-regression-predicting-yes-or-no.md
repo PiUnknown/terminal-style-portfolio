@@ -13,7 +13,7 @@ excerpt: "How does a model answer yes or no instead of a number? Start with hour
 
 **Logistic regression predicts the probability that something is a yes, then turns that probability into a yes or no answer.**
 
-This is lesson 3 of the Machine Learning Fundamentals series. It uses {{term:slope}}, {{term:intercept}}, {{term:loss}}, and {{term:gradient-descent}}, explained in [lesson 2](https://www.piunknown.dev/blog/ml-fundamentals-2-linear-regression-fitting-the-best-straight-line). If those terms are new, give it a read first.
+This is lesson 3 of the Machine Learning Fundamentals series. It uses {{term:slope}}, {{term:intercept}}, {{term:loss}}, and {{term:gradient-descent}}, explained in [lesson 2](https://www.omkumarjha.me/blog/ml-fundamentals-2-linear-regression-fitting-the-best-straight-line). If those terms are new, give it a read first.
 
 It answers questions with two possible outcomes:
 
@@ -245,5 +245,10 @@ Then go deeper:
 - [MLU Explain: Logistic regression](https://mlu-explain.github.io/logistic-regression/) - for a visual walkthrough
 
 A probability is just a line squashed into a range. The loop underneath is the same: guess, measure the error, adjust.
+
+## Related posts
+
+- [ML Fundamentals #2: Linear Regression - Fitting the Best Straight Line Through Your Data](https://www.omkumarjha.me/blog/ml-fundamentals-2-linear-regression-fitting-the-best-straight-line)
+- [ML Fundamentals #4: Decision Trees and Random Forests - A Flowchart, Then a Crowd of Flowcharts](https://www.omkumarjha.me/blog/ml-fundamentals-4-decision-trees-and-random-forests)
 
 ### until the next one, keep noticing patterns.

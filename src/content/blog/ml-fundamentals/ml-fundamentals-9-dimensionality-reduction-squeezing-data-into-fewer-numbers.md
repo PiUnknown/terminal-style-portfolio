@@ -13,7 +13,7 @@ excerpt: "Real datasets carry dozens of columns that quietly repeat each other. 
 
 **`Dimensionality reduction` compresses data with many features into far fewer new features, while keeping as much of the original information as possible.**
 
-This is lesson 9 of the Machine Learning Fundamentals series. **Overfitting**, **held-out data** and **{{term:cross-validation}}** were explained in [lesson 7](https://www.piunknown.dev/blog/ml-fundamentals-7-model-evaluation-and-overfitting-learning-the-pattern-not-the-sample), and **{{term:k-means}}** in [lesson 5](https://www.piunknown.dev/blog/ml-fundamentals-5-clustering-finding-groups-in-data-nobody-labeled) - check them out if you haven't.
+This is lesson 9 of the Machine Learning Fundamentals series. **Overfitting**, **held-out data** and **{{term:cross-validation}}** were explained in [lesson 7](https://www.omkumarjha.me/blog/ml-fundamentals-7-model-evaluation-and-overfitting-learning-the-pattern-not-the-sample), and **{{term:k-means}}** in [lesson 5](https://www.omkumarjha.me/blog/ml-fundamentals-5-clustering-finding-groups-in-data-nobody-labeled) - check them out if you haven't.
 
 ### Why does it matter?
 
@@ -56,7 +56,7 @@ Now measure the spread of the cloud along each direction:
 
 One blended axis holds about **92%** of the cloud's total variance (3.6 out of 3.9). Project the songs onto that line - move each one along the shortest, perpendicular path onto it - and 2 numbers per song become 1 number, with only about 8% of the spread lost.
 
-<div data-blog-animation="pca-projection"><img src="/assets/pca-projection-poster.svg" alt="A scatter cloud of songs plotted by energy and loudness, stretched along a diagonal. Each song drops straight down onto the diagonal line, which is labelled component 1. Spread along the line is 3.6 out of the cloud's total 3.9, about 92 percent; the short perpendicular wobble, component 2, holds the leftover 0.3."></div>
+<div data-blog-animation="pca-projection"><img src="/assets/pca-projection-poster.svg" alt="A scatter cloud of songs plotted by energy and loudness, stretched along a diagonal. Each song drops straight down onto the diagonal line, which is labelled component 1. Spread along the line is 3.6 out of the cloud's total 3.9, about 92 percent; the short perpendicular wobble, component 2, holds the leftover 0.3."</div>
 
 ### Can you calculate one compressed row?
 
@@ -90,7 +90,7 @@ The standard habit: keep adding components until the cumulative share crosses a 
 
 Choosing the count is a judgment call, exactly like choosing k in {{term:k-means}}: the target gives you a defensible default, and the downstream result gives you the verdict.
 
-<div data-blog-animation="pca-variance"><img src="/assets/pca-variance-poster.svg" alt="Bars show each component's share of variance shrinking: 42, 26, 14, 7, 4, 3, 2, 1 percent and two slivers. A cumulative line climbs over them: 68 percent at 2 components, 96 percent at 6, crossing the dashed 95 percent target line between components 5 and 6."></div>
+<div data-blog-animation="pca-variance"><img src="/assets/pca-variance-poster.svg" alt="Bars show each component's share of variance shrinking: 42, 26, 14, 7, 4, 3, 2, 1 percent and two slivers. A cumulative line climbs over them: 68 percent at 2 components, 96 percent at 6, crossing the dashed 95 percent target line between components 5 and 6."</div>
 
 ## Why do features need {{term:scaling}} first?
 
@@ -215,5 +215,10 @@ Then go deeper:
 - [StatQuest: PCA main ideas in only 5 minutes](https://www.youtube.com/watch?v=HMOI_lkzW08) - the clearest short video build-up of what the components are and where they come from.
 - [Python Data Science Handbook: In Depth - Principal Component Analysis](https://jakevdp.github.io/PythonDataScienceHandbook/05.09-principal-component-analysis.html) - a full runnable walkthrough, including PCA for visualization and noise filtering.
 - [scikit-learn: Decomposing signals (PCA)](https://scikit-learn.org/stable/modules/decomposition.html#pca) - the reference for `PCA`, `explained_variance_ratio_` and friends, with examples.
+
+## Related posts
+
+- [ML Fundamentals #5: Clustering - Finding Groups in Data Nobody Labeled](https://www.omkumarjha.me/blog/ml-fundamentals-5-clustering-finding-groups-in-data-nobody-labeled)
+- [ML Fundamentals #10: Anomaly Detection - Spotting the Weird One](https://www.omkumarjha.me/blog/ml-fundamentals-10-anomaly-detection-spotting-the-weird-one)
 
 ### until the next one, keep noticing patterns.

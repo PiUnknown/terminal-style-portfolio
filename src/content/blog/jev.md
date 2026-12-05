@@ -86,7 +86,7 @@ Response output:
 The returned `0.93` represents the probability of a positive answer. You can directly branch on this value in code.
 
 
-## The Three Question Primitives
+## What are the three question primitives in Jev?
 
 
 ### 1. Noul (Boolean Probability)
@@ -125,7 +125,7 @@ Use cases:
 > **Key Takeaway:** Map your code logic directly to the right primitive: **Choice** maps to code branches, **Score** maps to numeric thresholds, and **Noul** maps directly to an `if` condition.
 
 
-## Getting Started Resources
+## Where do you get started with Jev?
 
 - **Playground**: [console.typesafe.ai/playground](https://console.typesafe.ai/playground)
 - **Documentation**: [docs.typesafe.ai](https://docs.typesafe.ai)
@@ -133,3 +133,8 @@ Use cases:
 
 
 > **First Project Advice:** Identify a task currently handled by complex regex or an overworked LLM prompt, and let Jev label, route, or score it instead.
+
+## Related posts
+
+- [What is an LLM Gateway? How one API talks to different models](https://www.omkumarjha.me/blog/llm-gateway)
+- [MCP: The Protocol Behind AI Tools](https://www.omkumarjha.me/blog/mcp)

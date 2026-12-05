@@ -13,7 +13,7 @@ excerpt: "How does a computer draw the best straight line through messy data? St
 
 **Linear regression finds the straight line that gets closest to all your data points at once.**
 
-This is lesson 2 of the Machine Learning Fundamentals series. It uses terms like model, {{term:training}}, {{term:features}}, and {{term:labels}}, explained in [lesson 1](https://www.piunknown.dev/blog/ml-fundamentals-1-what-machine-learning-actually-is). If those terms are new, give it a read first. Here we build the first real model.
+This is lesson 2 of the Machine Learning Fundamentals series. It uses terms like model, {{term:training}}, {{term:features}}, and {{term:labels}}, explained in [lesson 1](https://www.omkumarjha.me/blog/ml-fundamentals-1-what-machine-learning-actually-is). If those terms are new, give it a read first. Here we build the first real model.
 
 It predicts a number from other numbers you already know:
 
@@ -231,5 +231,10 @@ Then go deeper:
 - [MLU Explain: Linear regression](https://mlu-explain.github.io/linear-regression/) - for a visual walkthrough
 
 A line is the simplest model there is. Everything later builds on the same loop: guess, measure the error, adjust.
+
+## Related posts
+
+- [ML Fundamentals #1: What Machine Learning Actually Is](https://www.omkumarjha.me/blog/ml-fundamentals-1-what-machine-learning-actually-is)
+- [ML Fundamentals #3: Logistic Regression - Predicting Yes or No With a Probability](https://www.omkumarjha.me/blog/ml-fundamentals-3-logistic-regression-predicting-yes-or-no)
 
 ### until the next one, keep noticing patterns.

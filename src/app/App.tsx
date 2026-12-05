@@ -453,11 +453,23 @@ const COMMANDS: Record<string, { desc: string; action?: string }> = {
 
 // ── Hooks ─────────────────────────────────────────────────────────────────────
 
+function isPrerender(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    Boolean((window as unknown as { __PRERENDER__?: boolean }).__PRERENDER__)
+  );
+}
+
 function useTypewriter(text: string, speed = 28, deps: unknown[] = []) {
-  const [displayed, setDisplayed] = useState("");
-  const [done, setDone] = useState(false);
+  const [displayed, setDisplayed] = useState(() => (isPrerender() ? text : ""));
+  const [done, setDone] = useState(() => isPrerender());
 
   useEffect(() => {
+    if (isPrerender()) {
+      setDisplayed(text);
+      setDone(true);
+      return;
+    }
     setDisplayed("");
     setDone(false);
     let i = 0;
@@ -671,11 +683,14 @@ function BootLoader({ visible }: BootLoaderProps) {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
+    if (isPrerender()) return;
     const timer = setInterval(() => {
       setIndex((prev) => (prev + 1) % GREETINGS.length);
     }, 100);
     return () => clearInterval(timer);
   }, []);
+
+  if (isPrerender()) return null;
 
   return (
     <div
@@ -1056,7 +1071,7 @@ function AboutSection() {
           I design agentic LLM pipelines, train and fine-tune models, optimize local RAG systems, and build resource-constrained projects. I'm an AI generalist, but if you want to know my usual tech stack, check my <a href="https://github.com/PiUnknown" target="_blank" rel="noreferrer" className="text-primary hover:underline">GitHub</a>.
         </p>
         <p className="text-muted-foreground">
-          Currently: Building <a href="https://gnosis.piunknown.dev/" target="_blank" rel="noreferrer" className="text-primary hover:underline">Gnosis</a><br />
+          Currently: Building <a href="https://www.omkumarjha.me/projects/project-gnosis" target="_blank" rel="noreferrer" className="text-primary hover:underline">Gnosis</a><br />
           Previously: 2-month Data Science internship at Indian Navy (WESEE), HPAIR 2025 Tokyo delegate.
         </p>
         <p>
@@ -1846,6 +1861,43 @@ function BlogFolderSection({
   );
 }
 
+const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
+  "/assets/boosting-rounds-poster.svg": { width: 720, height: 400 },
+  "/assets/cold-start-poster.svg": { width: 720, height: 314 },
+  "/assets/complexity-error-poster.svg": { width: 732, height: 376 },
+  "/assets/crescent-comparison-poster.png": { width: 752, height: 461 },
+  "/assets/cv-folds-poster.svg": { width: 732, height: 346 },
+  "/assets/dbscan-poster.svg": { width: 312, height: 205 },
+  "/assets/decision-tree-poster.svg": { width: 760, height: 370 },
+  "/assets/elbow-method.png": { width: 898, height: 388 },
+  "/assets/elbow-poster.svg": { width: 898, height: 250 },
+  "/assets/ensemble-vote-poster.svg": { width: 720, height: 430 },
+  "/assets/feature-prep-poster.svg": { width: 760, height: 300 },
+  "/assets/flow-poster.png": { width: 700, height: 360 },
+  "/assets/hierarchical-poster.svg": { width: 312, height: 214 },
+  "/assets/isolation-cuts-poster.svg": { width: 720, height: 272 },
+  "/assets/item-cf-steps-poster.svg": { width: 720, height: 320 },
+  "/assets/kmeans-poster.svg": { width: 312, height: 160 },
+  "/assets/latent-rotation-poster.svg": { width: 720, height: 340 },
+  "/assets/logistic-fit.png": { width: 1120, height: 630 },
+  "/assets/logistic-loss-curve.png": { width: 1120, height: 630 },
+  "/assets/logistic-sigmoid.png": { width: 1120, height: 630 },
+  "/assets/loss-curve.png": { width: 1291, height: 811 },
+  "/assets/overfit-fit-poster.svg": { width: 732, height: 456 },
+  "/assets/pca-projection-poster.svg": { width: 720, height: 440 },
+  "/assets/pca-variance-poster.svg": { width: 720, height: 500 },
+  "/assets/reconstruction-error-poster.svg": { width: 720, height: 360 },
+  "/assets/regression-fit.png": { width: 1281, height: 811 },
+  "/assets/threshold-tradeoff-poster.svg": { width: 720, height: 392 },
+};
+
+const FIGURE_ALT_TEXT: Record<string, string> = {
+  "llm-gateway-compare":
+    "Without a gateway every app connects to every provider. With a gateway every app connects once to the gateway, which connects to each provider.",
+  "llm-gateway-flow":
+    "A request flows from your app through the gateway to a provider. The first provider times out, so the gateway falls back to a backup provider and returns the answer.",
+};
+
 function preprocessBlogMarkdown(content: string): string {
   const lines = content.split(/\r?\n/);
   const out: string[] = [];
@@ -1876,7 +1928,9 @@ function preprocessBlogMarkdown(content: string): string {
     // Turn standalone "Figure: <id>" lines into registered blog animation blocks.
     const figureMatch = line.match(/^Figure:\s+([a-z0-9-]+)\s*$/);
     if (figureMatch) {
-      out.push(`<div data-blog-animation="${figureMatch[1]}"><img alt="${figureMatch[1]}"></div>`);
+      const figureId = figureMatch[1];
+      const alt = FIGURE_ALT_TEXT[figureId] ?? figureId.replace(/-/g, " ");
+      out.push(`<div data-blog-animation="${figureId}"><img alt="${alt}" width="800" height="400" loading="lazy"></div>`);
       continue;
     }
 
@@ -1950,6 +2004,20 @@ function renderMarkdown(content: string): string {
       </div>
       <pre><code>${escaped}</code></pre>
     </div>`;
+  };
+  renderer.image = function ({ href, title, text }) {
+    const cleanHref = href ?? "";
+    const dims = IMAGE_DIMENSIONS[cleanHref];
+    const escapedAlt = (text ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+    const titleAttr = title
+      ? ` title="${title.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}"`
+      : "";
+    const dimAttrs = dims ? ` width="${dims.width}" height="${dims.height}"` : "";
+    return `<img src="${cleanHref}" alt="${escapedAlt}"${titleAttr}${dimAttrs} loading="lazy" decoding="async" />`;
   };
   return marked.parse(prepareBlogTermShortcodes(preprocessBlogMarkdown(content)), { renderer }) as string;
 }
@@ -2234,7 +2302,7 @@ function ContactSection() {
 // ── Main App ──────────────────────────────────────────────────────────────────
 
 export default function App() {
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => !isPrerender());
   const [theme, setTheme] = useState<ThemeId>("phosphor");
   const [section, setSection] = useState<Section>(INITIAL_LOCATION.section);
   const [openPost, setOpenPost] = useState<string | null>(INITIAL_LOCATION.post);
@@ -2320,11 +2388,40 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (isPrerender()) return;
     const timer = new Promise((resolve) => setTimeout(resolve, 1500));
     Promise.all([document.fonts.ready, timer]).then(() => {
       setLoading(false);
     });
   }, []);
+
+  useEffect(() => {
+    const postObj = openPost ? BLOG_POSTS.find((p) => p.id === openPost) : null;
+    const folderObj = openFolder ? FOLDERS.find((f) => f.slug === openFolder) : null;
+    const projectObj = openProject ? PROJECTS.find((p) => p.name === openProject) : null;
+
+    let nextTitle = "Om Kumar Jha | ML and LLM Engineer, Portfolio";
+    let nextPath = "/";
+    if (postObj) {
+      nextTitle = postObj.title;
+      nextPath = `/blog/${postObj.id}`;
+    } else if (folderObj) {
+      nextTitle = `${folderObj.name} | Om Kumar Jha`;
+      nextPath = `/blog/${folderObj.slug}`;
+    } else if (projectObj) {
+      nextTitle = `${projectObj.name} | Projects — Om Kumar Jha`;
+      nextPath = `/projects/${projectObj.name}`;
+    } else if (section !== "home") {
+      nextTitle = `${SECTION_TITLES[section]} | Om Kumar Jha`;
+      nextPath = `/${section}`;
+    }
+
+    document.title = nextTitle;
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) {
+      canonical.setAttribute("href", `https://www.omkumarjha.me${nextPath}`);
+    }
+  }, [section, openPost, openFolder, openProject]);
 
   // Deep links are handled by INITIAL_LOCATION above; this stays as a safety net
   // for anything that mutates history before React hydrates.

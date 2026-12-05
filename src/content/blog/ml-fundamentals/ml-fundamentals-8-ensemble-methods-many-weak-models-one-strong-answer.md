@@ -13,7 +13,7 @@ excerpt: "One model carries its own blind spots. Learn how bagging, boosting and
 
 **An `ensemble` is a group of models whose predictions are combined into one final answer.**
 
-This is lesson 8 of the Machine Learning Fundamentals series. **Decision trees** and **random forests** were explained in [lesson 4](https://www.piunknown.dev/blog/ml-fundamentals-4-decision-trees-and-random-forests), and **{{term:overfitting}}**, **held-out data** and **{{term:cross-validation}}** in [lesson 7](https://www.piunknown.dev/blog/ml-fundamentals-7-model-evaluation-and-overfitting-learning-the-pattern-not-the-sample) - check them out if you haven't.
+This is lesson 8 of the Machine Learning Fundamentals series. **Decision trees** and **random forests** were explained in [lesson 4](https://www.omkumarjha.me/blog/ml-fundamentals-4-decision-trees-and-random-forests), and **{{term:overfitting}}**, **held-out data** and **{{term:cross-validation}}** in [lesson 7](https://www.omkumarjha.me/blog/ml-fundamentals-7-model-evaluation-and-overfitting-learning-the-pattern-not-the-sample) - check them out if you haven't.
 
 ### Why does it matter?
 
@@ -84,7 +84,7 @@ You already know the most famous bagging model:
 - That extra randomness matters. Without it, the trees can become more correlated, because the same strong features tend to win the splits. The bootstrap samples still differ, so the trees are not identical, but averaging them cancels less of the error.
 - Random feature subsets force the trees to make **different** mistakes, which is exactly what averaging needs.
 
-<div data-blog-animation="ensemble-vote"><img src="/assets/ensemble-vote-poster.svg" alt="Five small trees, each trained on a different bootstrap sample, predict the fest footfall: 820, 940, 710, 1010 and 880. Their predictions flow into an averaging step that outputs 872. The actual turnout is 890, so the ensemble misses by 18, while the average single-model miss is 86."></div>
+<div data-blog-animation="ensemble-vote"><img src="/assets/ensemble-vote-poster.svg" alt="Five small trees, each trained on a different bootstrap sample, predict the fest footfall: 820, 940, 710, 1010 and 880. Their predictions flow into an averaging step that outputs 872. The actual turnout is 890, so the ensemble misses by 18, while the average single-model miss is 86."</div>
 
 ## What is boosting?
 
@@ -105,7 +105,7 @@ Each model only cleans up what is still wrong, and each correction is smaller th
 - Alone, each is mediocre. Added in sequence, they sharpen each other into a strong model.
 - In lesson 7 terms, boosting mainly reduces **`bias`**, the tendency of a model to be systematically wrong in the same direction.
 
-<div data-blog-animation="boosting-rounds"><img src="/assets/boosting-rounds-poster.svg" alt="Boosting rounds on the fest footfall. A marker starts at the base guess 600, far from the actual 890. Round by round it hops closer: +240 to 840, then +35 to 875, then +12 to 887. The leftover residual shrinks each round: 290, then 50, then 15, then 3."></div>
+<div data-blog-animation="boosting-rounds"><img src="/assets/boosting-rounds-poster.svg" alt="Boosting rounds on the fest footfall. A marker starts at the base guess 600, far from the actual 890. Round by round it hops closer: +240 to 840, then +35 to 875, then +12 to 887. The leftover residual shrinks each round: 290, then 50, then 15, then 3."</div>
 
 ### What is the learning rate?
 
@@ -247,5 +247,10 @@ Then go deeper:
 - [MLU Explain: Random Forest](https://mlu-explain.github.io/random-forest/) - bagging and random feature subsets, shown interactively as the forest grows.
 - [MLU Explain: Bias-Variance Tradeoff](https://mlu-explain.github.io/bias-variance/) - the variance bagging tames and the bias boosting hunts, visualized.
 - [scikit-learn: Ensemble methods](https://scikit-learn.org/stable/modules/ensemble.html) - the full menu: bagging, forests, AdaBoost, gradient boosting, voting and stacking, with runnable examples.
+
+## Related posts
+
+- [ML Fundamentals #4: Decision Trees and Random Forests - A Flowchart, Then a Crowd of Flowcharts](https://www.omkumarjha.me/blog/ml-fundamentals-4-decision-trees-and-random-forests)
+- [ML Fundamentals #7: Model Evaluation and Overfitting - Learning the Pattern, Not the Sample](https://www.omkumarjha.me/blog/ml-fundamentals-7-model-evaluation-and-overfitting-learning-the-pattern-not-the-sample)
 
 ### until the next one, keep noticing patterns.

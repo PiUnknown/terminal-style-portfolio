@@ -13,7 +13,7 @@ excerpt: "Fraud, failing machines and break-ins are rare and keep changing shape
 
 **`Anomaly detection` learns what normal data looks like, then flags new points that differ a lot from it - often without ever seeing a labeled example of the thing it is hunting.**
 
-This is lesson 10 of the Machine Learning Fundamentals series. **Decision trees** were explained in [lesson 4](https://www.piunknown.dev/blog/ml-fundamentals-4-decision-trees-and-random-forests), **density and {{term:clustering}}** in [lesson 5](https://www.piunknown.dev/blog/ml-fundamentals-5-clustering-finding-groups-in-data-nobody-labeled), **held-out data, precision and recall** in [lesson 7](https://www.piunknown.dev/blog/ml-fundamentals-7-model-evaluation-and-overfitting-learning-the-pattern-not-the-sample), and **PCA and reconstruction** in [lesson 9](https://www.piunknown.dev/blog/ml-fundamentals-9-dimensionality-reduction-squeezing-data-into-fewer-numbers) - check them out if you haven't.
+This is lesson 10 of the Machine Learning Fundamentals series. **Decision trees** were explained in [lesson 4](https://www.omkumarjha.me/blog/ml-fundamentals-4-decision-trees-and-random-forests), **density and {{term:clustering}}** in [lesson 5](https://www.omkumarjha.me/blog/ml-fundamentals-5-clustering-finding-groups-in-data-nobody-labeled), **held-out data, precision and recall** in [lesson 7](https://www.omkumarjha.me/blog/ml-fundamentals-7-model-evaluation-and-overfitting-learning-the-pattern-not-the-sample), and **PCA and reconstruction** in [lesson 9](https://www.omkumarjha.me/blog/ml-fundamentals-9-dimensionality-reduction-squeezing-data-into-fewer-numbers) - check them out if you haven't.
 
 ### Why does it exist?
 
@@ -109,7 +109,7 @@ Real forests average hundreds of such random trees, then convert the average pat
 - These are {{term:decision-tree|decision trees}}, but random and unsupervised: no labels are used to choose a split.
 - Limits: it uses cuts along single features, so it can struggle with anomalies that are only odd in a **combination** of features, and like most detectors it hands you a score, not a reason.
 
-<div data-blog-animation="isolation-cuts"><img src="/assets/isolation-cuts-poster.svg" alt="A number line of nine payment amounts. Random cuts split the line; the 4,000 rupee payment is isolated after one cut, while a payment inside the crowd of normal amounts needs several cuts."></div>
+<div data-blog-animation="isolation-cuts"><img src="/assets/isolation-cuts-poster.svg" alt="A number line of nine payment amounts. Random cuts split the line; the 4,000 rupee payment is isolated after one cut, while a payment inside the crowd of normal amounts needs several cuts."</div>
 
 ## How do autoencoders catch anomalies?
 
@@ -125,7 +125,7 @@ Where the simple story breaks:
 - Anomalies that look like parts of normal data can also rebuild fine, so error is a signal, not a verdict.
 - Train on mostly clean normal data, set the error threshold on a {{term:held-out-data|held-out}} validation set, and keep checking it on later data.
 
-<div data-blog-animation="reconstruction-error"><img src="/assets/reconstruction-error-poster.svg" alt="A line chart of reconstruction error for 30 transactions. Most errors are low; one transaction spikes well above a dashed threshold and is flagged, while one smaller bump stays below the threshold and is not."></div>
+<div data-blog-animation="reconstruction-error"><img src="/assets/reconstruction-error-poster.svg" alt="A line chart of reconstruction error for 30 transactions. Most errors are low; one transaction spikes well above a dashed threshold and is flagged, while one smaller bump stays below the threshold and is not."</div>
 
 ## How do you choose a threshold?
 
@@ -144,7 +144,7 @@ An invented but checkable example: **10,000 transactions, 20 of them real fraud*
 
 Precision is "of what I flagged, how much was real". Recall is "of all real fraud, how much did I flag". They pull against each other, and the right setting changes when costs change, so **revisit the threshold** instead of fixing it once.
 
-<div data-blog-animation="threshold-tradeoff"><img src="/assets/threshold-tradeoff-poster.svg" alt="Two overlapping hills of anomaly scores: a tall one for normal payments and a small one for fraud on the right. A vertical threshold line slides from strict to loose while flagged count, precision and recall update: 10 flagged 80 percent precision 40 percent recall, up to 400 flagged 4.5 percent precision 90 percent recall."></div>
+<div data-blog-animation="threshold-tradeoff"><img src="/assets/threshold-tradeoff-poster.svg" alt="Two overlapping hills of anomaly scores: a tall one for normal payments and a small one for fraud on the right. A vertical threshold line slides from strict to loose while flagged count, precision and recall update: 10 flagged 80 percent precision 40 percent recall, up to 400 flagged 4.5 percent precision 90 percent recall."</div>
 
 ## Can anomaly detection and classification work together?
 
@@ -255,5 +255,10 @@ Then go deeper:
 - [MLU Explain: Precision and Recall](https://mlu-explain.github.io/precision-recall/) - an interactive look at the threshold tradeoff.
 - [TensorFlow: Intro to Autoencoders (anomaly detection section)](https://www.tensorflow.org/tutorials/generative/autoencoder) - trains an autoencoder on normal heartbeats only and flags anomalies by reconstruction error against a threshold.
 - [Google ML Crash Course: Class-imbalanced datasets](https://developers.google.com/machine-learning/crash-course/overfitting/imbalanced-datasets) - why rare classes break accuracy and what to do about it.
+
+## Related posts
+
+- [ML Fundamentals #7: Model Evaluation and Overfitting - Learning the Pattern, Not the Sample](https://www.omkumarjha.me/blog/ml-fundamentals-7-model-evaluation-and-overfitting-learning-the-pattern-not-the-sample)
+- [ML Fundamentals #9: Dimensionality Reduction - Squeezing Data Into Fewer Numbers](https://www.omkumarjha.me/blog/ml-fundamentals-9-dimensionality-reduction-squeezing-data-into-fewer-numbers)
 
 ### until the next one, keep noticing patterns.

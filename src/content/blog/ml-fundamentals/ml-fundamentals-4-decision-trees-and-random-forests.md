@@ -13,7 +13,7 @@ excerpt: "What if a model could explain itself as a simple flowchart of yes/no q
 
 **A decision tree makes a prediction by following a flowchart of questions until it reaches an answer.**
 
-This is lesson 4 of the Machine Learning Fundamentals series. It uses terms like {{term:classification}}, {{term:training-examples}}, and {{term:labels}}, covered in [lesson 3](https://www.piunknown.dev/blog/ml-fundamentals-3-logistic-regression-predicting-yes-or-no). If those terms are new, give it a read first.
+This is lesson 4 of the Machine Learning Fundamentals series. It uses terms like {{term:classification}}, {{term:training-examples}}, and {{term:labels}}, covered in [lesson 3](https://www.omkumarjha.me/blog/ml-fundamentals-3-logistic-regression-predicting-yes-or-no). If those terms are new, give it a read first.
 
 Think about how you might decide whether to eat at a new restaurant:
 
@@ -23,7 +23,7 @@ Think about how you might decide whether to eat at a new restaurant:
 
 Each answer sends you down a different branch until you land on "eat here" or "skip it." That is a decision tree: one path of questions leading to one answer.
 
-<div data-blog-animation="decision-tree"><img src="/assets/decision-tree-poster.svg" alt="Rain: yes. Covered patio: no. The selected path ends at Skip it."></div>
+<div data-blog-animation="decision-tree"><img src="/assets/decision-tree-poster.svg" alt="Rain: yes. Covered patio: no. The selected path ends at Skip it."</div>
 
 - The boxes are questions or final answers.
 - The yes/no labels tell you which branch to follow.
@@ -287,5 +287,10 @@ Then go deeper:
 - [scikit-learn: Decision Trees](https://scikit-learn.org/stable/modules/tree.html) - for training a tree and controlling its depth and leaf size
 
 One tree follows a path. A forest combines many paths. Both still have to work on the next example, not just the ones they learned from.
+
+## Related posts
+
+- [ML Fundamentals #3: Logistic Regression - Predicting Yes or No With a Probability](https://www.omkumarjha.me/blog/ml-fundamentals-3-logistic-regression-predicting-yes-or-no)
+- [ML Fundamentals #8: Ensemble Methods - Many Weak Models, One Strong Answer](https://www.omkumarjha.me/blog/ml-fundamentals-8-ensemble-methods-many-weak-models-one-strong-answer)
 
 ### until the next one, keep noticing patterns.

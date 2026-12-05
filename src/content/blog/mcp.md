@@ -14,14 +14,14 @@ excerpt: "MCP is how AI apps connect to your tools and data. What it actually is
 It does not make the underlying AI model smarter. Instead, it provides a standardized protocol for AI applications to dynamically discover and invoke capabilities.
 
 
-### Core Architecture
+### What is MCP's core architecture?
 
 - **Host**: The main AI application that manages connections and user interactions.
 - **Client**: The component inside the host app connected to a specific server.
 - **Server**: The program exposing capabilities, hosted locally or remotely.
 
 
-### Server Capabilities
+### What capabilities can an MCP server expose?
 
 - **Tools**: Executable actions the model can trigger (e.g., `search_orders(id)`).
 - **Resources**: Readable data contexts provided to the model (e.g., database schemas, logs).
@@ -54,7 +54,7 @@ Think of MCP as **USB-C for AI applications**:
 > **Key Takeaway:** MCP does not replace traditional APIs. Most MCP servers call underlying REST or GraphQL APIs behind the scenes—MCP simply standardizes discovery and execution for AI hosts.
 
 
-## How a Tool Request Executes
+## How does a tool request execute in MCP?
 
 1. **User Request**: You ask the AI host: *"Refund order A-104"*.
 2. **Model Proposal**: The model requests to run `refund(order_id="A-104")`.
@@ -63,7 +63,7 @@ Think of MCP as **USB-C for AI applications**:
 5. **Final Response**: The model interprets the result and responds in plain language.
 
 
-## Getting Started
+## Where do you get started with MCP?
 
 - **Official Website**: [modelcontextprotocol.io](https://modelcontextprotocol.io)
 - **Architecture Guide**: [modelcontextprotocol.io/learn/architecture](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture)
@@ -71,3 +71,8 @@ Think of MCP as **USB-C for AI applications**:
 
 
 > **First Project Advice:** Wrap an existing internal query or API endpoint into a single MCP tool, and test how your AI agent discovers and executes it.
+
+## Related posts
+
+- [What is an LLM Gateway? How one API talks to different models](https://www.omkumarjha.me/blog/llm-gateway)
+- [Jev: What is a System One Model?](https://www.omkumarjha.me/blog/jev)

@@ -4,7 +4,7 @@
   "version": "0.0.1",
   "type": "module",
   "scripts": {
-    "build": "vite build && node postbuild.js",
+    "build": "vite build && node postbuild.js && node scripts/generate-sitemap.mjs && node scripts/generate-llms.mjs",
     "dev": "vite"
   },
   "dependencies": {

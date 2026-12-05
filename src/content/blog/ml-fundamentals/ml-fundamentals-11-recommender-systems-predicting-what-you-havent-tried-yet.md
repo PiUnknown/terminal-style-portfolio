@@ -13,7 +13,7 @@ excerpt: "Nobody can browse a catalog of millions. Learn how recommenders guess 
 
 **`Recommender systems` predict which items a particular person is likely to want, from the history of what people did with items, from what the items are, or from both - so each person sees a short personal list instead of the whole catalog.**
 
-This is lesson 11 of the Machine Learning Fundamentals series. **Loss and gradient descent** were explained in [lesson 2](https://www.piunknown.dev/blog/ml-fundamentals-2-linear-regression-fitting-the-best-straight-line), **{{term:distance}} and {{term:similarity}}** in [lesson 5](https://www.piunknown.dev/blog/ml-fundamentals-5-clustering-finding-groups-in-data-nobody-labeled), **held-out data, precision and recall** in [lesson 7](https://www.piunknown.dev/blog/ml-fundamentals-7-model-evaluation-and-overfitting-learning-the-pattern-not-the-sample), and **squeezing data into a few learned numbers** in [lesson 9](https://www.piunknown.dev/blog/ml-fundamentals-9-dimensionality-reduction-squeezing-data-into-fewer-numbers) - check them out if you haven't.
+This is lesson 11 of the Machine Learning Fundamentals series. **Loss and gradient descent** were explained in [lesson 2](https://www.omkumarjha.me/blog/ml-fundamentals-2-linear-regression-fitting-the-best-straight-line), **{{term:distance}} and {{term:similarity}}** in [lesson 5](https://www.omkumarjha.me/blog/ml-fundamentals-5-clustering-finding-groups-in-data-nobody-labeled), **held-out data, precision and recall** in [lesson 7](https://www.omkumarjha.me/blog/ml-fundamentals-7-model-evaluation-and-overfitting-learning-the-pattern-not-the-sample), and **squeezing data into a few learned numbers** in [lesson 9](https://www.omkumarjha.me/blog/ml-fundamentals-9-dimensionality-reduction-squeezing-data-into-fewer-numbers) - check them out if you haven't.
 
 ### Why does it exist?
 
@@ -63,7 +63,7 @@ Two flavours:
 
 The figure below walks through one simple item-based version on our grid. It is one way of using item co-interaction, not the one required algorithm.
 
-<div data-blog-animation="item-cf-steps"><img src="/assets/item-cf-steps-poster.svg" alt="A grid of six users and five dishes with ratings from 1 to 5. Esha liked Dosa. Asha and Bilal also liked Dosa, and both of them liked Idli, so Idli gets recommended to Esha. Her empty Idli cell means unseen, not disliked."></div>
+<div data-blog-animation="item-cf-steps"><img src="/assets/item-cf-steps-poster.svg" alt="A grid of six users and five dishes with ratings from 1 to 5. Esha liked Dosa. Asha and Bilal also liked Dosa, and both of them liked Idli, so Idli gets recommended to Esha. Her empty Idli cell means unseen, not disliked."</div>
 
 ### Can you trace it by hand?
 
@@ -130,7 +130,7 @@ So the brand-new Appam is recommended immediately, with zero ratings. That is th
 - **New user:** no history of their own. Collaborative filtering has no row to compare. Content-based has no liked dishes to build a profile from, so it is stuck too.
 - **New system:** everything is cold at once.
 
-<div data-blog-animation="cold-start"><img src="/assets/cold-start-poster.svg" alt="A schematic table with three rows: known dish and user, brand-new dish, brand-new user. Collaborative filtering has signal only for the known dish and user. Content-based filtering has signal for the known case and for the brand-new dish, but not for a brand-new user."></div>
+<div data-blog-animation="cold-start"><img src="/assets/cold-start-poster.svg" alt="A schematic table with three rows: known dish and user, brand-new dish, brand-new user. Collaborative filtering has signal only for the known dish and user. Content-based filtering has signal for the known case and for the brand-new dish, but not for a brand-new user."</div>
 
 ### What do systems do about it?
 
@@ -194,7 +194,7 @@ Often a learned factor seems to line up with an idea like "more action" or "more
 - More generally, mix every user vector with an invertible matrix `A` and every item vector with its inverse transpose, and all predictions stay the same. That broader mix can change the size penalty, so regularization may prefer some descriptions, but it does not make any axis meaningful.
 - That is why a factor is often a messy blend with no single clean name. Naming one takes extra checking, not just a label guess.
 
-<div data-blog-animation="latent-rotation"><img src="/assets/latent-rotation-poster.svg" alt="A two-dimensional map of six user arrows and five dish squares learned from the toy ratings. Two dashed factor axes rotate over the map. Every coordinate of Esha and Idli changes with the axes, but their dot product stays 0.225, so the predicted rating of 3.413 does not change."></div>
+<div data-blog-animation="latent-rotation"><img src="/assets/latent-rotation-poster.svg" alt="A two-dimensional map of six user arrows and five dish squares learned from the toy ratings. Two dashed factor axes rotate over the map. Every coordinate of Esha and Idli changes with the axes, but their dot product stays 0.225, so the predicted rating of 3.413 does not change."</div>
 
 ## What does it look like in code?
 
@@ -352,5 +352,10 @@ Then go deeper:
 - [Matrix Factorization Techniques for Recommender Systems (Koren, Bell and Volinsky)](https://datajobs.com/data-science-repo/Recommender-Systems-%5BNetflix%5D.pdf) - the classic paper behind the biased, regularized model used above, from the Netflix Prize era (a hosted copy).
 - [Surprise: matrix factorization algorithms](https://surprise.readthedocs.io/en/stable/matrix_factorization.html) - a Python library whose `SVD` implements the biased model, with its prediction formula and parameters, if you want to try it on a real ratings dataset.
 - [Eugene Yan: System Design for Recommendations and Search](https://eugeneyan.com/writing/system-design-for-discovery/) - how real systems split offline and online work and retrieval and ranking.
+
+## Related posts
+
+- [ML Fundamentals #5: Clustering - Finding Groups in Data Nobody Labeled](https://www.omkumarjha.me/blog/ml-fundamentals-5-clustering-finding-groups-in-data-nobody-labeled)
+- [ML Fundamentals #9: Dimensionality Reduction - Squeezing Data Into Fewer Numbers](https://www.omkumarjha.me/blog/ml-fundamentals-9-dimensionality-reduction-squeezing-data-into-fewer-numbers)
 
 ### until the next one, keep noticing patterns.

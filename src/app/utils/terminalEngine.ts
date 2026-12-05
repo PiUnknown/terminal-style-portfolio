@@ -1225,7 +1225,7 @@ export async function executeTerminalCommand(
       output: [
         `> ${raw}`,
         "  visitor@portfolio (uid=1000 gid=1000 groups=wheel,guest)",
-        "  Host: Om Kumar Jha [piunknown.dev]",
+        "  Host: Om Kumar Jha [www.omkumarjha.me]",
         "  Role: AI Engineer / 3rd Year CS Undergrad @ GGSIPU",
       ],
     };
@@ -1392,7 +1392,7 @@ export async function executeTerminalCommand(
   }
 
   if (command === "ping") {
-    const host = args[0] || "piunknown.dev";
+    const host = args[0] || "www.omkumarjha.me";
     return {
       output: [
         `> ${raw}`,

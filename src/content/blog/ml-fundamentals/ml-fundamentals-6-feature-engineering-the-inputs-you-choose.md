@@ -13,7 +13,7 @@ excerpt: "A model only sees the numbers you hand it. Use a house-price example t
 
 **Feature engineering is the work of turning raw data into the exact inputs a model learns from.**
 
-This is lesson 6 of the Machine Learning Fundamentals series. Terms like **{{term:classification}}** and **{{term:labels}}** were explained in [lesson 3](https://www.piunknown.dev/blog/ml-fundamentals-3-logistic-regression-predicting-yes-or-no), and **{{term:distance}}** between points in [lesson 5](https://www.piunknown.dev/blog/ml-fundamentals-5-clustering-finding-groups-in-data-nobody-labeled) - check them out if you haven't.
+This is lesson 6 of the Machine Learning Fundamentals series. Terms like **{{term:classification}}** and **{{term:labels}}** were explained in [lesson 3](https://www.omkumarjha.me/blog/ml-fundamentals-3-logistic-regression-predicting-yes-or-no), and **{{term:distance}}** between points in [lesson 5](https://www.omkumarjha.me/blog/ml-fundamentals-5-clustering-finding-groups-in-data-nobody-labeled) - check them out if you haven't.
 
 ### Why does it matter?
 
@@ -144,7 +144,7 @@ Ask in order:
 
 The animation below runs three of our columns through those three outcomes.
 
-<div data-blog-animation="feature-prep"><img src="/assets/feature-prep-poster.svg" alt="A country is one-hot encoded, area and bedrooms are scaled to 0–1, and a binary has_garage flag is left unchanged."></div>
+<div data-blog-animation="feature-prep"><img src="/assets/feature-prep-poster.svg" alt="A country is one-hot encoded, area and bedrooms are scaled to 0–1, and a binary has_garage flag is left unchanged."</div>
 
 ## What should you remove?
 
@@ -231,5 +231,10 @@ Then go deeper:
 - [Feature engineering (Wikipedia)](https://en.wikipedia.org/wiki/Feature_engineering) - the overview of common techniques.
 - [One-hot encoding (Wikipedia)](https://en.wikipedia.org/wiki/One-hot) - how the 0/1 columns work.
 - [scikit-learn: Preprocessing data](https://scikit-learn.org/stable/modules/preprocessing.html) - the standard scalers and encoders, with runnable examples.
+
+## Related posts
+
+- [ML Fundamentals #5: Clustering - Finding Groups in Data Nobody Labeled](https://www.omkumarjha.me/blog/ml-fundamentals-5-clustering-finding-groups-in-data-nobody-labeled)
+- [ML Fundamentals #7: Model Evaluation and Overfitting - Learning the Pattern, Not the Sample](https://www.omkumarjha.me/blog/ml-fundamentals-7-model-evaluation-and-overfitting-learning-the-pattern-not-the-sample)
 
 ### until the next one, keep noticing patterns.

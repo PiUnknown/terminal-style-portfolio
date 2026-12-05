@@ -103,7 +103,7 @@ This is how you find out which feature quietly burned the budget.
 - **caching** - an identical request can be answered from memory, with no model call (off by default: turn it on with `cache: True` under `litellm_settings` in the config)
 - **logging** - every prompt and answer can be sent to a tool like Langfuse for debugging
 
-## Gateway vs calling the provider directly
+## Should you use an LLM gateway or call the provider directly?
 
 |  | Direct call | Gateway |
 | --- | --- | --- |
@@ -197,7 +197,7 @@ You will hear both words.
 
 LiteLLM can be either. Use the library for one app. Use the gateway when a team shares it.
 
-## Where to go next
+## Where should you go next?
 
 Try it by hand first: run the five steps above, send three requests, then point the same request at a second model by only changing the alias.
 
@@ -207,5 +207,10 @@ Then go deeper:
 - **Hosted version** - [OpenRouter quickstart](https://openrouter.ai/docs/quickstart): one API key for many models, nothing to host
 - **Self-hosted** - [LiteLLM gateway quickstart](https://docs.litellm.ai/docs/learn/gateway_quickstart): the exact steps used above, plus keys and the UI
 - **Full docs** - [LiteLLM AI Gateway](https://docs.litellm.ai/docs/simple_proxy): retries, fallbacks, budgets, logging
+
+## Related posts
+
+- [MCP: The Protocol Behind AI Tools](https://www.omkumarjha.me/blog/mcp)
+- [Jev: What is a System One Model?](https://www.omkumarjha.me/blog/jev)
 
 until the next one, keep noticing patterns.

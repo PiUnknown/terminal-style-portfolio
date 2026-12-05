@@ -105,6 +105,7 @@
   overflow-wrap: anywhere;
 }
 .prose-terminal .code-block-wrapper {
+  max-width: 100%;
   margin: 1.5rem 0;
   border: 1px solid var(--border);
   background: rgba(13, 26, 13, 0.8);
@@ -122,6 +123,8 @@
   color: var(--muted-foreground);
 }
 .prose-terminal pre {
+  max-width: 100%;
+  box-sizing: border-box;
   margin: 0;
   padding: 0.8rem 1rem;
   overflow-x: auto;
@@ -134,6 +137,12 @@
   font-size: 0.82rem;
   line-height: 1.5;
   font-family: 'JetBrains Mono', monospace;
+}
+@media (max-width: 639px) {
+  .prose-terminal pre code {
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
 }
 .prose-terminal .run-code-block pre {
   overflow-x: visible;

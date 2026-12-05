@@ -13,7 +13,7 @@ excerpt: "Every model so far needed answers to learn from. Clustering has none. 
 
 `Clustering` is **grouping data points by how similar they are, with no answers given in advance.**
 
-This is lesson 5 of the Machine Learning Fundamentals series. Terms like {{term:labels}} and {{term:training-examples}} used here were explained in [lesson 1](https://www.piunknown.dev/blog/ml-fundamentals-1-what-machine-learning-actually-is). Check it out if you haven't.
+This is lesson 5 of the Machine Learning Fundamentals series. Terms like {{term:labels}} and {{term:training-examples}} used here were explained in [lesson 1](https://www.omkumarjha.me/blog/ml-fundamentals-1-what-machine-learning-actually-is). Check it out if you haven't.
 
 Picture the first day at a new school. Nobody assigns lunch tables.
 
@@ -60,7 +60,7 @@ Back to the cafeteria. Say a teacher announces: "we are making 3 tables."
 
 That is the whole algorithm. The flags are called `centroids`.
 
-<div data-blog-animation="k-means"><img src="/assets/kmeans-poster.svg" alt="K-means on the made-up values 1, 2, 4, 9, 10, 12: assign to nearest centres, move centres to means, repeat until converged."></div>
+<div data-blog-animation="k-means"><img src="/assets/kmeans-poster.svg" alt="K-means on the made-up values 1, 2, 4, 9, 10, 12: assign to nearest centres, move centres to means, repeat until converged."</div>
 
 ### What is a centroid?
 
@@ -130,7 +130,7 @@ This is the hard part, and the algorithm cannot help you directly.
 
 The `elbow method` is **running k-means for many values of k and plotting inertia for each.**
 
-<div data-blog-animation="elbow-chart"><img src="/assets/elbow-method.png" alt="Illustrative elbow-method curve: inertia falls quickly for early k values, then flattens. Not measured data."></div>
+<div data-blog-animation="elbow-chart"><img src="/assets/elbow-method.png" alt="Illustrative elbow-method curve: inertia falls quickly for early k values, then flattens. Not measured data."</div>
 
 - At first, adding a group makes a big difference, and inertia drops fast.
 - Past a certain point, extra groups only slice up clumps that were already tight, and the curve flattens.
@@ -172,9 +172,9 @@ What this gives you:
 
 The trade-off: you now choose the radius and the "how crowded is crowded" threshold instead of `k`.
 
-<div data-blog-animation="dbscan"><img src="/assets/dbscan-poster.svg" alt="Illustrative DBSCAN: expand through core points, add border points, leave isolated points as noise."></div>
+<div data-blog-animation="dbscan"><img src="/assets/dbscan-poster.svg" alt="Illustrative DBSCAN: expand through core points, add border points, leave isolated points as noise."</div>
 
-<div data-blog-animation="crescent-comparison"><img src="/assets/crescent-comparison-poster.png" alt="Computed example on made-up crescent points: k-means cuts across the curved groups; DBSCAN follows each crescent and leaves two noise points."></div>
+<div data-blog-animation="crescent-comparison"><img src="/assets/crescent-comparison-poster.png" alt="Computed example on made-up crescent points: k-means cuts across the curved groups; DBSCAN follows each crescent and leaves two noise points."</div>
 
 ### What is hierarchical clustering?
 
@@ -189,7 +189,7 @@ Try it on our six numbers: `1, 2, 4, 9, 10, 12`. Here "distance between groups" 
 
 The tree you just drew is called a `dendrogram`. Its branch heights show how far apart things were when they merged.
 
-<div data-blog-animation="hierarchical"><img src="/assets/hierarchical-poster.svg" alt="Single-linkage dendrogram for 1, 2, 4, 9, 10, 12, with merge heights 1, 2 and 5."></div>
+<div data-blog-animation="hierarchical"><img src="/assets/hierarchical-poster.svg" alt="Single-linkage dendrogram for 1, 2, 4, 9, 10, 12, with merge heights 1, 2 and 5."</div>
 
 - Slice the tree low, and you get many small groups.
 - Slice it between the 2-apart merges and the 5-apart merge, and you get exactly the two groups k-means found.
@@ -238,7 +238,7 @@ score = kmeans.inertia_
 - `kmeans.cluster_centers_` holds the final centroids.
 - `kmeans.inertia_` is the inertia score. Loop over several `k` values and plot this to get your elbow chart.
 
-<div data-blog-animation="clustering-flow"><img src="/assets/flow-poster.png" alt="Prepare and scale inputs, choose a clustering method, inspect the groups, then interpret them using domain context."></div>
+<div data-blog-animation="clustering-flow"><img src="/assets/flow-poster.png" alt="Prepare and scale inputs, choose a clustering method, inspect the groups, then interpret them using domain context."</div>
 
 ## What are the common mistakes?
 
@@ -302,5 +302,10 @@ Then go deeper:
 - [scikit-learn: Clustering guide](https://scikit-learn.org/stable/modules/clustering.html) - for the code, with all three algorithms side by side
 
 A cluster is just a group of points that sit close together. For k-means, the loop is simple: guess the centers, assign points, move the centers.
+
+## Related posts
+
+- [ML Fundamentals #6: Feature Engineering - The Inputs You Choose Matter as Much as the Model](https://www.omkumarjha.me/blog/ml-fundamentals-6-feature-engineering-the-inputs-you-choose)
+- [ML Fundamentals #9: Dimensionality Reduction - Squeezing Data Into Fewer Numbers](https://www.omkumarjha.me/blog/ml-fundamentals-9-dimensionality-reduction-squeezing-data-into-fewer-numbers)
 
 ### until the next one, keep noticing patterns.

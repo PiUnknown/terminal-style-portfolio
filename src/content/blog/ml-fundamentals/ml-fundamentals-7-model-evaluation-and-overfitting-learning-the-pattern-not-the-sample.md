@@ -13,7 +13,7 @@ excerpt: "A model can look perfect on the data it trained on and still fail on t
 
 **Model evaluation is checking how well a trained model works on data it has never seen.**
 
-This is lesson 7 of the Machine Learning Fundamentals series. Terms like **{{term:training}}**, **{{term:labels}}** and **{{term:classification}}** were explained in [lesson 1](https://www.piunknown.dev/blog/ml-fundamentals-1-what-machine-learning-actually-is) and [lesson 3](https://www.piunknown.dev/blog/ml-fundamentals-3-logistic-regression-predicting-yes-or-no) - check them out if you haven't.
+This is lesson 7 of the Machine Learning Fundamentals series. Terms like **{{term:training}}**, **{{term:labels}}** and **{{term:classification}}** were explained in [lesson 1](https://www.omkumarjha.me/blog/ml-fundamentals-1-what-machine-learning-actually-is) and [lesson 3](https://www.omkumarjha.me/blog/ml-fundamentals-3-logistic-regression-predicting-yes-or-no) - check them out if you haven't.
 
 ### Why does it matter?
 
@@ -88,7 +88,7 @@ Model A looked perfect on training data and is 30 minutes off at 7 km. Model B m
 
 This is a deliberately constructed teaching example, not measured performance or proof that a flexible model always fails. It shows the pattern: **a perfect training score says nothing about new data.** The only way to know is to test on data held back, which is what the rest of this post is about.
 
-<div data-blog-animation="overfit-fit"><img src="/assets/overfit-fit-poster.svg" alt="Deliberately constructed teaching example, not measured performance: six noisy training orders (16, 14, 24, 28, 28 and 37 minutes) with a degree-5 curve through all six and a least-squares line. Three held-out orders at 2.5, 4.5 and 7 km; at 7 km the truth is 40 minutes, the curve says 70 and the line says 39.6."></div>
+<div data-blog-animation="overfit-fit"><img src="/assets/overfit-fit-poster.svg" alt="Deliberately constructed teaching example, not measured performance: six noisy training orders (16, 14, 24, 28, 28 and 37 minutes) with a degree-5 curve through all six and a least-squares line. Three held-out orders at 2.5, 4.5 and 7 km; at 7 km the truth is 40 minutes, the curve says 70 and the line says 39.6."</div>
 
 The tell: **training score great, new-data score bad.**
 
@@ -108,7 +108,7 @@ Imagine plotting complexity along the bottom and error up the side, with one lin
 - **Somewhere in the middle:** the held-out line reaches its lowest point. The training line is a little below it.
 - **At the highest complexity:** the training line is close to the floor, while the held-out line has climbed back up.
 
-<div data-blog-animation="complexity-error"><img src="/assets/complexity-error-poster.svg" alt="Illustrative shape, not measured data: training error keeps falling as model complexity grows, held-out error falls then rises, and the gap on the right is overfitting."></div>
+<div data-blog-animation="complexity-error"><img src="/assets/complexity-error-poster.svg" alt="Illustrative shape, not measured data: training error keeps falling as model complexity grows, held-out error falls then rises, and the gap on the right is overfitting."</div>
 
 What the two lines do:
 
@@ -191,7 +191,7 @@ A hand-traced result. The five scores are 0.80, 0.84, 0.78, 0.82 and 0.86.
 
 Two things you learn: the typical score (0.82) and how much it wobbles (0.78 to 0.86). A wobbly score means you should trust it less.
 
-<div data-blog-animation="cv-folds"><img src="/assets/cv-folds-poster.svg" alt="Five-fold cross-validation with the post's scores 0.80, 0.84, 0.78, 0.82 and 0.86: each round holds out a different fold, and the average is 0.82."></div>
+<div data-blog-animation="cv-folds"><img src="/assets/cv-folds-poster.svg" alt="Five-fold cross-validation with the post's scores 0.80, 0.84, 0.78, 0.82 and 0.86: each round holds out a different fold, and the average is 0.82."</div>
 
 Cross-validation is for choosing and comparing models, using the training part only. You still keep a final untouched test set for one last check.
 
@@ -361,5 +361,10 @@ Then go deeper:
 - [MLU Explain: Cross-Validation](https://mlu-explain.github.io/cross-validation/) - k-fold splits animated step by step.
 - [MLU Explain: Precision & Recall](https://mlu-explain.github.io/precision-recall/) - the two scores and how the threshold trades one for the other.
 - [scikit-learn: Underfitting vs. overfitting](https://scikit-learn.org/stable/auto_examples/model_selection/plot_underfitting_overfitting.html) - a runnable example of the curve story above.
+
+## Related posts
+
+- [ML Fundamentals #6: Feature Engineering - The Inputs You Choose Matter as Much as the Model](https://www.omkumarjha.me/blog/ml-fundamentals-6-feature-engineering-the-inputs-you-choose)
+- [ML Fundamentals #8: Ensemble Methods - Many Weak Models, One Strong Answer](https://www.omkumarjha.me/blog/ml-fundamentals-8-ensemble-methods-many-weak-models-one-strong-answer)
 
 ### until the next one, keep noticing patterns.

@@ -1,0 +1,30 @@
+# Om Kumar Jha
+
+> Portfolio and technical blog of Om Kumar Jha, a B.Tech IT student at GGSIPU building machine learning, agentic LLM pipelines, and systems projects.
+
+## Pages
+
+- [Home](https://www.omkumarjha.me/): Overview, status, and quick links
+- [About](https://www.omkumarjha.me/about): Background, education at GGSIPU, and Data Science internship at Indian Navy (WESEE)
+- [Projects](https://www.omkumarjha.me/projects): Featured ML, LLM, and systems projects (digital-persona, issue-router, orbitdesk, project-alloy, project-gnosis, queryforge, sentiotrade, TerraGraph)
+- [Skills](https://www.omkumarjha.me/skills): Programming languages, ML/AI frameworks, LLM stack, and roadmap
+- [Blog](https://www.omkumarjha.me/blog): Technical guides and the ML Fundamentals series
+- [Contact](https://www.omkumarjha.me/contact): Direct channels and contact form
+- [ML Fundamentals Series](https://www.omkumarjha.me/blog/ml-fundamentals): the foundation for ML, one note at a time.
+
+## Blog
+
+- [What is an LLM Gateway? How one API talks to different models](https://www.omkumarjha.me/blog/llm-gateway): An LLM gateway is one front door between your app and every model provider. What it does, how a request flows through it, and how to run one with LiteLLM.
+- [ML Fundamentals #10: Anomaly Detection - Spotting the Weird One](https://www.omkumarjha.me/blog/ml-fundamentals-10-anomaly-detection-spotting-the-weird-one): Fraud, failing machines and break-ins are rare and keep changing shape, so an ordinary classifier has little to learn the rare class from. Learn how detectors learn what normal looks like, flag whatever does not fit, and why accuracy and thresholds need extra care.
+- [ML Fundamentals #11: Recommender Systems - Predicting What You Haven't Tried Yet](https://www.omkumarjha.me/blog/ml-fundamentals-11-recommender-systems-predicting-what-you-havent-tried-yet): Nobody can browse a catalog of millions. Learn how recommenders guess what you will like from other people's behavior, from the items themselves, or from small learned vectors, why a brand-new user or item breaks them, and why predicting ratings well is not the same as recommending well.
+- [ML Fundamentals #8: Ensemble Methods - Many Weak Models, One Strong Answer](https://www.omkumarjha.me/blog/ml-fundamentals-8-ensemble-methods-many-weak-models-one-strong-answer): One model carries its own blind spots. Learn how bagging, boosting and stacking combine weak, imperfect models into one strong prediction, and what that costs.
+- [ML Fundamentals #9: Dimensionality Reduction - Squeezing Data Into Fewer Numbers](https://www.omkumarjha.me/blog/ml-fundamentals-9-dimensionality-reduction-squeezing-data-into-fewer-numbers): Real datasets carry dozens of columns that quietly repeat each other. Learn how PCA compresses many features into a few summary directions, how to choose how many to keep, and what can silently go wrong.
+- [ML Fundamentals #7: Model Evaluation and Overfitting - Learning the Pattern, Not the Sample](https://www.omkumarjha.me/blog/ml-fundamentals-7-model-evaluation-and-overfitting-learning-the-pattern-not-the-sample): A model can look perfect on the data it trained on and still fail on the next order. Use a food-delivery example to learn how to test honestly, spot overfitting, and pick the right score.
+- [ML Fundamentals #6: Feature Engineering - The Inputs You Choose Matter as Much as the Model](https://www.omkumarjha.me/blog/ml-fundamentals-6-feature-engineering-the-inputs-you-choose): A model only sees the numbers you hand it. Use a house-price example to learn how to reshape, combine, encode and scale inputs so the real pattern is easy to find.
+- [ML Fundamentals #5: Clustering - Finding Groups in Data Nobody Labeled](https://www.omkumarjha.me/blog/ml-fundamentals-5-clustering-finding-groups-in-data-nobody-labeled): Every model so far needed answers to learn from. Clustering has none. Watch a cafeteria sort itself into tables, trace k-means by hand, then meet DBSCAN and hierarchical clustering.
+- [ML Fundamentals #4: Decision Trees and Random Forests - A Flowchart, Then a Crowd of Flowcharts](https://www.omkumarjha.me/blog/ml-fundamentals-4-decision-trees-and-random-forests): What if a model could explain itself as a simple flowchart of yes/no questions? Start with a restaurant decision, then see how a crowd of slightly different trees combines its predictions.
+- [ML Fundamentals #3: Logistic Regression - Predicting Yes or No With a Probability](https://www.omkumarjha.me/blog/ml-fundamentals-3-logistic-regression-predicting-yes-or-no): How does a model answer yes or no instead of a number? Start with hours studied and exam results, then understand the sigmoid, log loss, and where the 0.5 cutoff comes from.
+- [ML Fundamentals #2: Linear Regression - Fitting the Best Straight Line Through Your Data](https://www.omkumarjha.me/blog/ml-fundamentals-2-linear-regression-fitting-the-best-straight-line): How does a computer draw the best straight line through messy data? Start with runners and shoe sizes, then understand squared error, gradient descent, and where a straight line breaks.
+- [ML Fundamentals #1: What Machine Learning Actually Is](https://www.omkumarjha.me/blog/ml-fundamentals-1-what-machine-learning-actually-is): How can a computer learn a pattern without someone writing every rule? Start with ripe mangoes, then understand models, training, and what it means to learn from data.
+- [MCP: The Protocol Behind AI Tools](https://www.omkumarjha.me/blog/mcp): MCP is how AI apps connect to your tools and data. What it actually is, how it differs from an API, and where to start.
+- [Jev: What is a System One Model?](https://www.omkumarjha.me/blog/jev): Jev is a new kind of AI model that makes decisions instead of writing text. What it is, why it is suddenly everywhere, and where to start.
