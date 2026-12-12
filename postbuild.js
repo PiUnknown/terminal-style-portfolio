@@ -130,10 +130,15 @@ function applyHeadMetadata(baseHtml, { title, description, canonicalUrl, ogType 
 }
 
 function injectPrerenderedRoot(html, innerHtml) {
+  // Body prerendering is deliberately disabled: shipping the rendered markup
+  // painted content that did not match the hero before the app mounted, which
+  // flashed on every cold load. The head metadata above still comes from a
+  // real render, so SEO tags are unaffected; the root stays empty until the
+  // app paints, so nothing wrong can ever appear first.
   if (!innerHtml) return html;
   return html.replace(
     /<div id="root">[\s\S]*?<\/div>\s*(?=<\/body>)/i,
-    () => `<div id="root">${innerHtml}</div>\n\n`
+    () => `<div id="root"></div>\n\n`
   );
 }
 
