@@ -75,10 +75,24 @@
     body {
       height: 100%;
       margin: 0;
+      background-color: #0a0f0a;
+      color: #d1d5db;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     #root {
       height: 100%;
+    }
+
+    /* Critical first-paint styles: the prerendered fallback paints before the
+       app stylesheet arrives, so it has to be theme-correct on its own. */
+    #root main {
+      padding: 1.5rem 1.25rem;
+      max-width: 60rem;
+    }
+
+    #root main a {
+      color: #00ff41;
     }
   </style>
 
